@@ -1,0 +1,1148 @@
+{
+  "rationale": "Frozen September 16 product styling: audit does not redesign accepted professional material surfaces. New literals, optical sizes and breakpoints require explicit review.",
+  "files": {
+    "src/design/components/AppPageHeader.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/design/components/AppStateObject.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/design/tokens.css": {
+      "colors": [
+        "#00AAA9",
+        "#00AEB5",
+        "#00BEBD",
+        "#00C0C7",
+        "#086F6E",
+        "#093B44",
+        "#0E4D57",
+        "#0E7075",
+        "#10201E",
+        "#102F36",
+        "#107C77",
+        "#111816",
+        "#11645F",
+        "#116B5A",
+        "#12312F",
+        "#123f4b04",
+        "#123f4b08",
+        "#124F4C",
+        "#126C68",
+        "#149A94",
+        "#15201E",
+        "#16363D",
+        "#16745F",
+        "#17242D",
+        "#172721",
+        "#17866D",
+        "#18211F",
+        "#182522",
+        "#182724",
+        "#1B2330",
+        "#1B2523",
+        "#1C527C",
+        "#1E2633",
+        "#1E3C3A",
+        "#1F7658",
+        "#202B29",
+        "#20312E",
+        "#20735A",
+        "#20B6AF",
+        "#268B6A",
+        "#284B52",
+        "#293633",
+        "#2A9A73",
+        "#2C2921",
+        "#33423F",
+        "#36A780",
+        "#39585F",
+        "#3EB4AC",
+        "#405055",
+        "#407BD1",
+        "#42AFA8",
+        "#45CAC3",
+        "#465163",
+        "#465754",
+        "#4B83DA",
+        "#52615F",
+        "#5749B9",
+        "#5791E6",
+        "#5F7479",
+        "#61777C",
+        "#68777C",
+        "#6A7F84",
+        "#6C5DD3",
+        "#708388",
+        "#72C49E",
+        "#756DE8",
+        "#79DCD6",
+        "#7A8494",
+        "#7C6EE6",
+        "#809297",
+        "#82AFFF",
+        "#85918F",
+        "#8DD4CE",
+        "#916116",
+        "#9A6416",
+        "#9D691C",
+        "#9E97F1",
+        "#9EB8BC",
+        "#A5E0C0",
+        "#A8DDD8",
+        "#A93E44",
+        "#AFEAE6",
+        "#B54538",
+        "#B5F0EB",
+        "#B6D4FF",
+        "#B8C3C1",
+        "#B9822A",
+        "#B9ACF7",
+        "#BDCDD0",
+        "#C5E1E2",
+        "#CBD1D9",
+        "#CBD8DA",
+        "#CEDADD",
+        "#D1E9E0",
+        "#D6F6F3",
+        "#D85C61",
+        "#D89A38",
+        "#D8E1E0",
+        "#D8E2E4",
+        "#D8F2F1",
+        "#D96368",
+        "#DCF5EC",
+        "#DDD7FB",
+        "#DFEEFF",
+        "#E0B15C",
+        "#E1E5EA",
+        "#E1E9EA",
+        "#E3EEEE",
+        "#E4F3F3",
+        "#E6EFFF",
+        "#E8F7F7",
+        "#EAF1F1",
+        "#ECE7FF",
+        "#ECFBFA",
+        "#EDCECA",
+        "#EDF3F3",
+        "#EDF9F8",
+        "#EE8B90",
+        "#EEF0F3",
+        "#EEF2F3",
+        "#EEF4F4",
+        "#EFF8F3",
+        "#EFFAF6",
+        "#F0F7F7",
+        "#F0F7FF",
+        "#F0F8F5",
+        "#F1F6F6",
+        "#F1F8F5",
+        "#F2F5FA",
+        "#F2F6F5",
+        "#F2F8F7",
+        "#F5F2FF",
+        "#F6F9F9",
+        "#F7F5FF",
+        "#F7F8FA",
+        "#F7FAFA",
+        "#FAFBFB",
+        "#FCECCB",
+        "#FCFCFD",
+        "#FDE1E1",
+        "#FFF2F2",
+        "#FFF4F4",
+        "#FFF6F5",
+        "#FFF8EA",
+        "#FFF9ED",
+        "#FFF9EF",
+        "#FFFFFF",
+        "#c8dedd",
+        "#eaf3f7",
+        "#eaf5f3",
+        "#edf5f2",
+        "#edf7f7",
+        "#f5f9fa",
+        "#f6fcfbd9",
+        "#fcfefe",
+        "rgba(0, 0, 0, .22)",
+        "rgba(0, 0, 0, .38)",
+        "rgba(0, 174, 181, .13)",
+        "rgba(0, 190, 189, .035)",
+        "rgba(0, 190, 189, .28)",
+        "rgba(14, 77, 87, .12)",
+        "rgba(15, 58, 66, .025)",
+        "rgba(15, 58, 66, .04)",
+        "rgba(185, 130, 42, .24)",
+        "rgba(20, 58, 63, .1)",
+        "rgba(20, 58, 63, .12)",
+        "rgba(23, 36, 45, .42)",
+        "rgba(32, 38, 37, .06)",
+        "rgba(32, 38, 37, .14)",
+        "rgba(4, 10, 9, .68)",
+        "rgba(69, 202, 195, .32)"
+      ],
+      "sizes": [],
+      "breakpoints": []
+    },
+    "src/presentation/components/analysis/AnalysisPageShell.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767,
+        1023
+      ]
+    },
+    "src/presentation/components/artifacts/ArtifactRows.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/assets/AssetRow.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767,
+        1279
+      ]
+    },
+    "src/presentation/components/assistant/AssistantComposer.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/assistant/AssistantContextBar.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767,
+        1023
+      ]
+    },
+    "src/presentation/components/assistant/AssistantEvidencePreview.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/assistant/AssistantResultCard.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/assistant/ConversationMessage.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/assistant/ConversationThread.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/assistant/ExecutionCard.vue": {
+      "colors": [
+        "#28765e",
+        "#377f68",
+        "#489f83",
+        "#557e6f",
+        "#759188",
+        "#bbd7cc",
+        "#bcdccf",
+        "#e5f3ea",
+        "#edf6f3",
+        "#ffffffad"
+      ],
+      "sizes": [
+        "10px",
+        "12px"
+      ],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/assistant/ToolSelectionExplanation.vue": {
+      "colors": [
+        "#248c7e",
+        "#31816d",
+        "#31937c",
+        "#398f89",
+        "#427d73",
+        "#52716f",
+        "#59a492",
+        "#5a7c74",
+        "#839a94",
+        "#adc8c0",
+        "#c7ded9",
+        "#cbdedb",
+        "#e1f2e9",
+        "#e4f2ee",
+        "#eaf3f6",
+        "#fbfefd"
+      ],
+      "sizes": [
+        "10px",
+        "11px",
+        "12px",
+        "13px",
+        "14px",
+        "17px"
+      ],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/assistant/WorkbenchHome.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/entry/EntryExperienceShell.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/evidence/EvidencePanel.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/expert/ContextSelector.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/expert/InputAssetSelector.vue": {
+      "colors": [],
+      "sizes": [
+        "11px",
+        "13px"
+      ],
+      "breakpoints": [
+        520
+      ]
+    },
+    "src/presentation/components/expert/PhenologyGovernedWorkflow.vue": {
+      "colors": [],
+      "sizes": [
+        "11px",
+        "12px",
+        "13px"
+      ],
+      "breakpoints": [
+        520,
+        768
+      ]
+    },
+    "src/presentation/components/expert/PhenologyProfessionalWorkbench.vue": {
+      "colors": [],
+      "sizes": [
+        "10px",
+        "11px",
+        "12px",
+        "15px"
+      ],
+      "breakpoints": [
+        520,
+        768,
+        1199
+      ]
+    },
+    "src/presentation/components/expert/PlanningToolWorkflow.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/expert/PredictionToolWorkflow.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/expert/product-workspace.css": {
+      "colors": [
+        "#0795a1",
+        "#08656d14",
+        "#087078",
+        "#087e85",
+        "#087f88",
+        "#096f79",
+        "#0a7c85",
+        "#0a8390",
+        "#0d878b",
+        "#113f4a",
+        "#123d4933",
+        "#12434a0b",
+        "#14363e66",
+        "#143e48",
+        "#153b4d44",
+        "#15979d",
+        "#163e47",
+        "#166d67",
+        "#168b91",
+        "#169594",
+        "#187a8c",
+        "#197965",
+        "#198e87",
+        "#1a4e5204",
+        "#208a8c24",
+        "#21898a",
+        "#225e68",
+        "#24555e",
+        "#24635f",
+        "#246e58",
+        "#254e5547",
+        "#26866c",
+        "#284e5605",
+        "#285b60",
+        "#29adb4",
+        "#2d5860",
+        "#304f58",
+        "#318088",
+        "#318367",
+        "#326c75",
+        "#339688",
+        "#34656d",
+        "#34977c",
+        "#359d87",
+        "#3b6962",
+        "#3b9594",
+        "#45656c",
+        "#48a6a3",
+        "#4a9f91",
+        "#4b6b73",
+        "#4d7d6e",
+        "#4e727a",
+        "#4f7079",
+        "#55757d",
+        "#597972",
+        "#5a7a77",
+        "#5d747b",
+        "#5d7981",
+        "#5d7d79",
+        "#60877f",
+        "#60ad92",
+        "#628179",
+        "#637a80",
+        "#64828a",
+        "#648680",
+        "#6a838a",
+        "#6c878a",
+        "#6e8389",
+        "#6e8a86",
+        "#795721",
+        "#799490",
+        "#81958f",
+        "#87b9bf",
+        "#8aafb1",
+        "#936118",
+        "#986652",
+        "#9bacb0",
+        "#a06d30",
+        "#a27835",
+        "#a44836",
+        "#a57d37",
+        "#a6cfc6",
+        "#aac8ce",
+        "#b3f1df26",
+        "#b7d8dc",
+        "#b8dcca",
+        "#b9ced3",
+        "#badbd0",
+        "#bcd2d2",
+        "#bddbd3",
+        "#bed6cb",
+        "#bee0d7",
+        "#bfdcd7",
+        "#bfe7df55",
+        "#c18a30",
+        "#c1d9d4",
+        "#c4d6da",
+        "#c5d9dc",
+        "#c5ded8",
+        "#c5deda",
+        "#c8a068",
+        "#c8dcda",
+        "#c8deda",
+        "#c9dfdd",
+        "#cadfdc",
+        "#cbdfdc",
+        "#cedfda",
+        "#cfdddf",
+        "#cfdfdc",
+        "#cfdfe5",
+        "#d1e0e5",
+        "#d2e5de",
+        "#d3e2e8",
+        "#d3e6df",
+        "#d5e2e5",
+        "#d6e5df",
+        "#d7e7e3",
+        "#dbe7e4",
+        "#dbe8e7",
+        "#dce6e8",
+        "#dceae5",
+        "#dceee8",
+        "#dcefe5",
+        "#dcf0e8",
+        "#dfeceb",
+        "#e0f0ecf2",
+        "#e0f1e9",
+        "#e1efe9",
+        "#e2eaec",
+        "#e2f2eb",
+        "#e2f2ec",
+        "#e3eff1",
+        "#e4cec4",
+        "#e4f4f3",
+        "#e6d4ad",
+        "#e6f1f2",
+        "#e6f5f2",
+        "#e7f3f5",
+        "#e7f4ed",
+        "#e8c4bb",
+        "#e8ddca",
+        "#e8eff0",
+        "#e8f3f7ed",
+        "#e9f3ef",
+        "#e9f4f1",
+        "#ead7b1",
+        "#eaf3f6",
+        "#edf4f4",
+        "#edf4f6",
+        "#edf4f8",
+        "#edf5f4",
+        "#edf5f7",
+        "#edf5f8",
+        "#edf6f3",
+        "#edf7f3",
+        "#edf8f4",
+        "#eef3f4",
+        "#eef5f3",
+        "#eef5f8",
+        "#eef8f4ed",
+        "#eff4f5",
+        "#eff5f8",
+        "#eff7f5",
+        "#effffd",
+        "#f0f6f5",
+        "#f0f7f4",
+        "#f1f7f6",
+        "#f1f8f5",
+        "#f2f7f8",
+        "#f2f8f7ed",
+        "#f3f9f8",
+        "#f5f8f8",
+        "#f5fafbeF",
+        "#f6ead2",
+        "#f6f9fa",
+        "#f6faf9",
+        "#f9efeb",
+        "#f9fbfb",
+        "#faf6ef",
+        "#fcfefe",
+        "#fff",
+        "#fff3df",
+        "#fff5f2",
+        "#fff7e9",
+        "#ffffff61",
+        "#ffffffb3",
+        "#ffffffb8"
+      ],
+      "sizes": [
+        "10px",
+        "11px",
+        "12px",
+        "12px!important",
+        "13px",
+        "14px",
+        "15px",
+        "16px",
+        "18px",
+        "20px",
+        "21px",
+        "22px",
+        "23px",
+        "24px",
+        "25px",
+        "26px",
+        "27px",
+        "28px"
+      ],
+      "breakpoints": [
+        767,
+        1199
+      ]
+    },
+    "src/presentation/components/expert/ProfessionalApplicationHeader.vue": {
+      "colors": [
+        "#b5dcd7",
+        "#d3f1e8",
+        "#e2f3f7"
+      ],
+      "sizes": [
+        "11px",
+        "12px",
+        "13px",
+        "22px",
+        "25px"
+      ],
+      "breakpoints": [
+        520,
+        767,
+        768,
+        1199
+      ]
+    },
+    "src/presentation/components/expert/ProfessionalStageAwareness.vue": {
+      "colors": [],
+      "sizes": [
+        "10px"
+      ],
+      "breakpoints": [
+        520,
+        768
+      ]
+    },
+    "src/presentation/components/expert/ProfessionalWorkbenchSection.vue": {
+      "colors": [],
+      "sizes": [
+        "12px",
+        "17px"
+      ],
+      "breakpoints": [
+        520,
+        768,
+        1199
+      ]
+    },
+    "src/presentation/components/expert/SatelliteAoiMap.vue": {
+      "colors": [
+        "#0001",
+        "#174d3d",
+        "#244639",
+        "#3e5448",
+        "#526c58",
+        "#cdd6ce",
+        "#d5dfd3",
+        "#e7ece7",
+        "#fff",
+        "#fffffff0",
+        "rgba(50,130,93,.12)"
+      ],
+      "sizes": [
+        "11px",
+        "12px",
+        "15px"
+      ],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/expert/SatelliteProfessionalWorkbench.vue": {
+      "colors": [],
+      "sizes": [
+        "10px",
+        "11px",
+        "12px",
+        "15px"
+      ],
+      "breakpoints": [
+        520,
+        768,
+        1199
+      ]
+    },
+    "src/presentation/components/expert/SatelliteWorkspace.vue": {
+      "colors": [
+        "#0001",
+        "#205542",
+        "#205c43",
+        "#243a2c",
+        "#24563e",
+        "#263e33",
+        "#2e4d3b",
+        "#305b46",
+        "#326f4d",
+        "#45634e",
+        "#4d5e51",
+        "#5b9b53",
+        "#64786c",
+        "#67775d",
+        "#737a6e",
+        "#73806a",
+        "#778271",
+        "#7a8579",
+        "#7c8673",
+        "#7c887d",
+        "#819c6f",
+        "#86917c",
+        "#879587",
+        "#8b5f1d",
+        "#8d6f2e",
+        "#abc76c",
+        "#b77659",
+        "#cb783f",
+        "#cbd6c9",
+        "#cfd8cd",
+        "#d1dccb",
+        "#d4e1d0",
+        "#d8dfd8",
+        "#d9e2d4",
+        "#dae0d9",
+        "#e2e6df",
+        "#e2e7df",
+        "#e3e9dd",
+        "#edf0e9",
+        "#edf2e7",
+        "#edf3eb",
+        "#eec466",
+        "#f0f4eb",
+        "#f1f4ec",
+        "#fbf4dd",
+        "#fcfefa",
+        "#fdfefa",
+        "#fff",
+        "#fff3d8",
+        "#fff3ed",
+        "#fffdf5",
+        "#fffffff2"
+      ],
+      "sizes": [
+        "10px",
+        "11px",
+        "11px!important",
+        "12px",
+        "13px",
+        "14px",
+        "17px",
+        "20px",
+        "9px"
+      ],
+      "breakpoints": [
+        767,
+        1024
+      ]
+    },
+    "src/presentation/components/expert/SpatialPrescriptionWorkflow.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/expert/SpatialSafeWorkspace.vue": {
+      "colors": [
+        "#d6e3e5"
+      ],
+      "sizes": [
+        "13px"
+      ],
+      "breakpoints": [
+        767,
+        1100
+      ]
+    },
+    "src/presentation/components/expert/StandardParameters.vue": {
+      "colors": [],
+      "sizes": [
+        "0",
+        "10px",
+        "11px",
+        "12px",
+        "13px"
+      ],
+      "breakpoints": [
+        600
+      ]
+    },
+    "src/presentation/components/expert/SubmitArea.vue": {
+      "colors": [],
+      "sizes": [
+        "11px",
+        "12px",
+        "15px"
+      ],
+      "breakpoints": [
+        520,
+        768
+      ]
+    },
+    "src/presentation/components/expert/ToolHeader.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/farms/FarmGroup.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/farms/FieldCard.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/fields/FieldData.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767,
+        1023
+      ]
+    },
+    "src/presentation/components/fields/FieldOverview.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/fields/FieldRecords.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/fields/FieldResults.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/results/CultivationResultRenderer.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/results/PhenologyResultRenderer.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/results/ResultAdvancedDetails.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/results/ResultArtifactBoundary.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/results/ResultCard.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/results/ResultNextActions.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/results/ResultProvenanceBoundary.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/shared/DataReadinessSummary.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/spatial/GisCanvas.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        1023
+      ]
+    },
+    "src/presentation/components/spatial/GisMap.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767,
+        1279
+      ]
+    },
+    "src/presentation/components/spatial/SpatialResultFallback.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/spatial/SpatialResultSummary.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/spatial/SpatialResultWorkspace.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/components/tasks/TaskDetailOverview.vue": {
+      "colors": [
+        "#288982",
+        "#587a70",
+        "#5b9da1",
+        "#658e7f",
+        "#76908e",
+        "#789593",
+        "#9c772f",
+        "#a1cfca",
+        "#bd954a",
+        "#c3dfd8",
+        "#c9dddd",
+        "#cadfd9",
+        "#cfdfdf",
+        "#d4e2dd",
+        "#d4ebe8",
+        "#e5eeeb",
+        "#e8f3f4",
+        "#e9f3ef",
+        "#ede1c7",
+        "#eff8f5",
+        "#f1f5f3",
+        "#f2f7f5",
+        "#f4f9f8",
+        "#f5efe1",
+        "#f8f9f5",
+        "#fcfefe",
+        "#ffffff80"
+      ],
+      "sizes": [
+        "11px",
+        "12px",
+        "13px",
+        "15px",
+        "19px"
+      ],
+      "breakpoints": [
+        767,
+        1023
+      ]
+    },
+    "src/presentation/components/tasks/TaskSummaryCard.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/layouts/AppPageLayout.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/layouts/AppShell.vue": {
+      "colors": [
+        "#446970",
+        "#c9dddd",
+        "#d5e5e5",
+        "#ffffff94",
+        "#ffffffa6"
+      ],
+      "sizes": [],
+      "breakpoints": [
+        768
+      ]
+    },
+    "src/presentation/navigation/GlobalSidebar.vue": {
+      "colors": [
+        "#062e351a",
+        "#103641",
+        "#103d48",
+        "#123f4a",
+        "#205d67",
+        "#21637366",
+        "#245461",
+        "#278b8b69",
+        "#32616b",
+        "#3f8390",
+        "#8de0d52e",
+        "#8eb2ba",
+        "#95b8c0",
+        "#9cbbc3",
+        "#a9c9d0",
+        "#c4dce1",
+        "#d9eaed",
+        "#e4f2f4",
+        "#e4ffff",
+        "#ecf7f8",
+        "#edffff",
+        "#ffffff03",
+        "#ffffff09",
+        "#ffffff18"
+      ],
+      "sizes": [
+        "11px"
+      ],
+      "breakpoints": [
+        768
+      ]
+    },
+    "src/presentation/pages/admin/AdminGovernancePage.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/pages/assets/AssetsPage.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767,
+        1023
+      ]
+    },
+    "src/presentation/pages/auth/LoginPage.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/pages/expert/ExpertIndexPage.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/pages/expert/ProfessionalToolPage.vue": {
+      "colors": [],
+      "sizes": [
+        "10px",
+        "12px",
+        "12px !important",
+        "14px"
+      ],
+      "breakpoints": [
+        520,
+        768,
+        1199
+      ]
+    },
+    "src/presentation/pages/farms/FarmsPage.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/pages/fields/FieldDetailPage.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/pages/knowledge/KnowledgePage.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767,
+        768,
+        1023,
+        1279
+      ]
+    },
+    "src/presentation/pages/results/ResultDetailPage.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/pages/results/ResultsPage.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/pages/system/AccessDeniedPage.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/pages/tasks/TaskDetailPage.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    },
+    "src/presentation/pages/tasks/TasksPage.vue": {
+      "colors": [],
+      "sizes": [],
+      "breakpoints": [
+        767
+      ]
+    }
+  }
+}

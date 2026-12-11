@@ -1,0 +1,37 @@
+[
+  {
+    "tool": "rgb",
+    "public_path_scan_pass": true,
+    "private_fields_redacted": true,
+    "task_identity_preserved": true,
+    "source_evidence_sha256": "a587738cb1faa0883aa8e31ee54cc440066a760109f1a9a0e65b4a1939f4e200"
+  },
+  {
+    "tool": "m3m",
+    "public_path_scan_pass": true,
+    "private_fields_redacted": true,
+    "task_identity_preserved": true,
+    "source_evidence_sha256": "77465f867f79bd9fb06e3908cd12ff8db9bcc6232193244742bb2aa6d253575f"
+  },
+  {
+    "tool": "satellite",
+    "public_path_scan_pass": true,
+    "private_fields_redacted": true,
+    "task_identity_preserved": true,
+    "source_evidence_sha256": "23f8802723b1b6449f8097dce86f79f1c526c9e30f941a051cb6d05fc1cfc74e"
+  },
+  {
+    "tool": "phenology",
+    "public_path_scan_pass": true,
+    "private_fields_redacted": true,
+    "task_identity_preserved": true,
+    "source_evidence_sha256": "81ee6eb8b1219187b3aa1711cc75f6b3ce50cca12487eca6a2b50a4986dad9f8"
+  },
+  {
+    "tool": "cultivation",
+    "public_path_scan_pass": true,
+    "private_fields_redacted": true,
+    "task_identity_preserved": true,
+    "source_evidence_sha256": "e34eaf2e4ed9f2bdc76dd8ad01c4f1e42f0aca84ee2a9312a330a30c5c863964"
+  }
+]

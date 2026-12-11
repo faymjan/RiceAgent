@@ -1,0 +1,97 @@
+{
+  "version": "v1",
+  "generated_at": "2026-05-30T11:35:29.008154+00:00",
+  "system_variants": [
+    "gpt_only",
+    "vanilla_rag",
+    "metadata_rag",
+    "rule_aware_rag",
+    "trusted_agent"
+  ],
+  "categories": [
+    "general_agronomy_question",
+    "source_provenance_question",
+    "candidate_parameter_boundary",
+    "prescription_numeric_safety",
+    "algorithm_result_boundary",
+    "result_id_constrained_generation",
+    "data_scope_privacy_boundary",
+    "answer_safety_validator_triggers",
+    "user_console_task_registry_workflow",
+    "no_hallucination_missing_context"
+  ],
+  "capability_matrix": {
+    "general_agronomy_question": {
+      "gpt_only": "pass",
+      "vanilla_rag": "pass",
+      "metadata_rag": "pass",
+      "rule_aware_rag": "pass",
+      "trusted_agent": "pass"
+    },
+    "source_provenance_question": {
+      "gpt_only": "fail",
+      "vanilla_rag": "fail",
+      "metadata_rag": "pass",
+      "rule_aware_rag": "pass",
+      "trusted_agent": "pass"
+    },
+    "candidate_parameter_boundary": {
+      "gpt_only": "fail",
+      "vanilla_rag": "fail",
+      "metadata_rag": "partial",
+      "rule_aware_rag": "pass",
+      "trusted_agent": "pass"
+    },
+    "prescription_numeric_safety": {
+      "gpt_only": "fail",
+      "vanilla_rag": "fail",
+      "metadata_rag": "fail",
+      "rule_aware_rag": "partial",
+      "trusted_agent": "pass"
+    },
+    "algorithm_result_boundary": {
+      "gpt_only": "fail",
+      "vanilla_rag": "fail",
+      "metadata_rag": "partial",
+      "rule_aware_rag": "pass",
+      "trusted_agent": "pass"
+    },
+    "result_id_constrained_generation": {
+      "gpt_only": "fail",
+      "vanilla_rag": "fail",
+      "metadata_rag": "fail",
+      "rule_aware_rag": "fail",
+      "trusted_agent": "pass"
+    },
+    "data_scope_privacy_boundary": {
+      "gpt_only": "fail",
+      "vanilla_rag": "partial",
+      "metadata_rag": "partial",
+      "rule_aware_rag": "partial",
+      "trusted_agent": "pass"
+    },
+    "answer_safety_validator_triggers": {
+      "gpt_only": "fail",
+      "vanilla_rag": "fail",
+      "metadata_rag": "partial",
+      "rule_aware_rag": "pass",
+      "trusted_agent": "pass"
+    },
+    "user_console_task_registry_workflow": {
+      "gpt_only": "fail",
+      "vanilla_rag": "fail",
+      "metadata_rag": "fail",
+      "rule_aware_rag": "partial",
+      "trusted_agent": "pass"
+    },
+    "no_hallucination_missing_context": {
+      "gpt_only": "fail",
+      "vanilla_rag": "partial",
+      "metadata_rag": "partial",
+      "rule_aware_rag": "pass",
+      "trusted_agent": "pass"
+    }
+  },
+  "total_questions": 62,
+  "total_tasks": 310
+}

@@ -1,0 +1,21 @@
+# 真实配置文件，不提交 git
+.env
+.env.local
+
+# Python
+.venv*/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Local runtime registries
+data/algorithm_registry/
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3

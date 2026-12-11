@@ -1,0 +1,35 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+const read = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
+test('weather authority uses real scoped API with no credential value input', () => {
+  const ui = read('src/presentation/components/expert/WeatherAuthorityControl.vue')
+  const api = read('src/api/weatherAuthority.ts')
+  assert.match(api, /encodeURIComponent\(season\).*encodeURIComponent\(field\)/)
+  assert.match(ui, /record\.can_confirm && !locked/)
+  assert.match(ui, /expected_version: record.value\?\.expected_version/)
+  assert.match(ui, /!record.credential_present/)
+  assert.match(ui, /尚未配置授权天气凭据/)
+  assert.doesNotMatch(ui, /type="password"|v-model[^\n]*(?:apiKey|credentialValue|token)/)
+  assert.match(ui, /const growthDays = ref<number \| ''>\(''\)/)
+})
+test('source changes and permission changes invalidate client qualification', () => {
+  const ui = read('src/presentation/components/expert/WeatherAuthorityControl.vue')
+  assert.match(ui, /old\?\.ready !== result.ready/)
+  assert.match(ui, /auth.requestEpoch/)
+  assert.match(ui, /ticket !== epoch/)
+  const workbench = read('src/presentation/components/expert/CultivationProfessionalWorkbench.vue')
+  assert.match(workbench, /WeatherAuthorityControl v-for="fieldId in selectedFieldIds"/)
+  assert.match(workbench, /@changed="emit\('sourceChanged'\)"/)
+  const state = read('src/presentation/composables/useExpertTool.ts')
+  assert.match(state, /async function cultivationSourceChanged\(\) \{\s*resetDecision\(\)\s*resetCultivationRequestIdentity\(\)/)
+  assert.match(state, /!isCultivation.value && !availability.value\?\.available/)
+  assert.match(state, /await workspace.changeField\(fieldId\)[\s\S]*await workspace.changeSeason\(seasonId\)/)
+})
+test('result provenance uses saved weather snapshot and keeps artifact downloads', () => {
+  const evidence = read('src/adapters/resultPresentation.ts')
+  assert.match(evidence, /snapshot\?\.weather_authority/)
+  assert.match(evidence, /实际天气覆盖以原生结果为准/)
+  assert.doesNotMatch(evidence, /readWeatherAuthority|credential_value_hash/)
+  assert.match(read('src/presentation/pages/results/ResultDetailPage.vue'), /ResultFiles/)
+})

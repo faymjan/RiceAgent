@@ -1,0 +1,1593 @@
+{
+  "artifact": "legacy_pg7_schema_fingerprint",
+  "captured_at_utc": "2026-08-10T11:46:06.715735+00:00",
+  "source_evidence": {
+    "live_query_mode": "SELECT_ONLY",
+    "source_inventory": ".runtime/pg_readonly_audit_20260810/POSTGRES_SCHEMA_INVENTORY.json",
+    "source_inventory_sha256": "d12d493c1d57f0c4e31111c5c5854b95246c160b4ab55ba30415302b9daffe15"
+  },
+  "write_guard": {
+    "default_transaction_read_only": true,
+    "verified_transaction_read_only": "on",
+    "real_database_writes": 0
+  },
+  "canonicalization": {
+    "encoding": "UTF-8",
+    "json": "sorted object keys; compact separators; arrays preserve declared order",
+    "hash_scope": "fingerprint_payload only",
+    "algorithm": "SHA-256",
+    "array_shapes": {
+      "column": [
+        "ordinal",
+        "name",
+        "type",
+        "nullable",
+        "server_default"
+      ],
+      "extension": [
+        "name",
+        "version",
+        "schema"
+      ],
+      "primary_key": [
+        "constraint_name",
+        "columns"
+      ],
+      "unique_constraint": [
+        "constraint_name",
+        "columns"
+      ],
+      "foreign_key": [
+        "constraint_name",
+        "columns",
+        "referred_schema",
+        "referred_table",
+        "referred_columns",
+        "options"
+      ],
+      "index": [
+        "index_name",
+        "unique",
+        "columns",
+        "include_columns",
+        "duplicates_constraint"
+      ],
+      "geometry_column": [
+        "column_name",
+        "geometry_type",
+        "srid",
+        "coordinate_dimension"
+      ]
+    }
+  },
+  "canonical_sha256": "1bc51726a05d317a25a66ef08536646811e122428547ffd5056e9271a037ce76",
+  "fingerprint_payload": {
+    "format_version": 1,
+    "baseline_kind": "MIGRATION_ADOPTION_LEGACY_PG7",
+    "connection_identity": {
+      "driver": "postgresql+psycopg",
+      "host_class": "localhost",
+      "port": 5432,
+      "database": "rice_agent_platform",
+      "username_present": true,
+      "password_present": true
+    },
+    "database": "rice_agent_platform",
+    "schema": "public",
+    "postgresql_version": "17.4",
+    "postgis_version": "3.6.2",
+    "extensions": [
+      [
+        "plpgsql",
+        "1.0",
+        "pg_catalog"
+      ],
+      [
+        "postgis",
+        "3.6.2",
+        "public"
+      ]
+    ],
+    "business_table_count": 7,
+    "business_tables": [
+      {
+        "name": "farm_operation_records",
+        "row_level_security": false,
+        "columns": [
+          [
+            1,
+            "operation_id",
+            "character varying(64)",
+            false,
+            null
+          ],
+          [
+            2,
+            "org_id",
+            "character varying(64)",
+            false,
+            null
+          ],
+          [
+            3,
+            "farm_id",
+            "character varying(64)",
+            false,
+            null
+          ],
+          [
+            4,
+            "field_id",
+            "character varying(64)",
+            false,
+            null
+          ],
+          [
+            5,
+            "season_id",
+            "character varying(64)",
+            true,
+            null
+          ],
+          [
+            6,
+            "crop",
+            "character varying(80)",
+            false,
+            null
+          ],
+          [
+            7,
+            "crop_stage",
+            "character varying(120)",
+            true,
+            null
+          ],
+          [
+            8,
+            "operation_type",
+            "character varying(80)",
+            false,
+            null
+          ],
+          [
+            9,
+            "operation_date",
+            "date",
+            false,
+            null
+          ],
+          [
+            10,
+            "title",
+            "character varying(200)",
+            false,
+            null
+          ],
+          [
+            11,
+            "description",
+            "text",
+            true,
+            null
+          ],
+          [
+            12,
+            "operation_method",
+            "text",
+            true,
+            null
+          ],
+          [
+            13,
+            "materials_used",
+            "text",
+            true,
+            null
+          ],
+          [
+            14,
+            "target_problem",
+            "text",
+            true,
+            null
+          ],
+          [
+            15,
+            "observed_condition",
+            "text",
+            true,
+            null
+          ],
+          [
+            16,
+            "weather_condition",
+            "character varying(160)",
+            true,
+            null
+          ],
+          [
+            17,
+            "area_affected_mu",
+            "double precision",
+            true,
+            null
+          ],
+          [
+            18,
+            "operator_name",
+            "character varying(120)",
+            true,
+            null
+          ],
+          [
+            19,
+            "attachments_summary",
+            "text",
+            true,
+            null
+          ],
+          [
+            20,
+            "source_type",
+            "character varying(40)",
+            false,
+            null
+          ],
+          [
+            21,
+            "related_algorithm_task_id",
+            "character varying(64)",
+            true,
+            null
+          ],
+          [
+            22,
+            "related_result_id",
+            "character varying(64)",
+            true,
+            null
+          ],
+          [
+            23,
+            "related_source_id",
+            "character varying(64)",
+            true,
+            null
+          ],
+          [
+            24,
+            "confidence_level",
+            "character varying(40)",
+            false,
+            null
+          ],
+          [
+            25,
+            "review_status",
+            "character varying(40)",
+            false,
+            null
+          ],
+          [
+            26,
+            "created_by",
+            "character varying(64)",
+            false,
+            null
+          ],
+          [
+            27,
+            "updated_by",
+            "character varying(64)",
+            true,
+            null
+          ],
+          [
+            28,
+            "is_deleted",
+            "boolean",
+            false,
+            null
+          ],
+          [
+            29,
+            "deleted_at",
+            "timestamp without time zone",
+            true,
+            null
+          ],
+          [
+            30,
+            "created_at",
+            "timestamp without time zone",
+            false,
+            null
+          ],
+          [
+            31,
+            "updated_at",
+            "timestamp without time zone",
+            false,
+            null
+          ]
+        ],
+        "primary_key": [
+          "farm_operation_records_pkey",
+          [
+            "operation_id"
+          ]
+        ],
+        "unique_constraints": [],
+        "foreign_keys": [
+          [
+            "farm_operation_records_farm_id_fkey",
+            [
+              "farm_id"
+            ],
+            "public",
+            "farms",
+            [
+              "id"
+            ],
+            {}
+          ],
+          [
+            "farm_operation_records_field_id_fkey",
+            [
+              "field_id"
+            ],
+            "public",
+            "fields",
+            [
+              "id"
+            ],
+            {}
+          ],
+          [
+            "farm_operation_records_org_id_fkey",
+            [
+              "org_id"
+            ],
+            "public",
+            "organizations",
+            [
+              "id"
+            ],
+            {}
+          ],
+          [
+            "farm_operation_records_season_id_fkey",
+            [
+              "season_id"
+            ],
+            "public",
+            "growing_seasons",
+            [
+              "id"
+            ],
+            {}
+          ]
+        ],
+        "indexes": [
+          [
+            "ix_farm_operation_records_created_by",
+            false,
+            [
+              "created_by"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_farm_operation_records_date",
+            false,
+            [
+              "org_id",
+              "operation_date"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_farm_operation_records_farm_id",
+            false,
+            [
+              "farm_id"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_farm_operation_records_field_id",
+            false,
+            [
+              "field_id"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_farm_operation_records_is_deleted",
+            false,
+            [
+              "is_deleted"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_farm_operation_records_operation_date",
+            false,
+            [
+              "operation_date"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_farm_operation_records_operation_type",
+            false,
+            [
+              "operation_type"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_farm_operation_records_org_id",
+            false,
+            [
+              "org_id"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_farm_operation_records_related_algorithm_task_id",
+            false,
+            [
+              "related_algorithm_task_id"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_farm_operation_records_related_result_id",
+            false,
+            [
+              "related_result_id"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_farm_operation_records_related_source_id",
+            false,
+            [
+              "related_source_id"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_farm_operation_records_scope",
+            false,
+            [
+              "org_id",
+              "farm_id",
+              "field_id",
+              "season_id"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_farm_operation_records_season_id",
+            false,
+            [
+              "season_id"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_farm_operation_records_type",
+            false,
+            [
+              "org_id",
+              "operation_type"
+            ],
+            [],
+            null
+          ]
+        ],
+        "geometry_columns": []
+      },
+      {
+        "name": "farms",
+        "row_level_security": false,
+        "columns": [
+          [
+            1,
+            "id",
+            "character varying(64)",
+            false,
+            null
+          ],
+          [
+            2,
+            "org_id",
+            "character varying(64)",
+            false,
+            null
+          ],
+          [
+            3,
+            "name",
+            "character varying(200)",
+            false,
+            null
+          ],
+          [
+            4,
+            "province",
+            "character varying(80)",
+            true,
+            null
+          ],
+          [
+            5,
+            "city",
+            "character varying(80)",
+            true,
+            null
+          ],
+          [
+            6,
+            "district",
+            "character varying(80)",
+            true,
+            null
+          ],
+          [
+            7,
+            "address",
+            "character varying(300)",
+            true,
+            null
+          ],
+          [
+            8,
+            "centroid_lon",
+            "double precision",
+            true,
+            null
+          ],
+          [
+            9,
+            "centroid_lat",
+            "double precision",
+            true,
+            null
+          ],
+          [
+            10,
+            "geom",
+            "geometry(Point,4326)",
+            true,
+            null
+          ],
+          [
+            11,
+            "created_by",
+            "character varying(64)",
+            true,
+            null
+          ],
+          [
+            12,
+            "created_at",
+            "timestamp without time zone",
+            false,
+            null
+          ],
+          [
+            13,
+            "updated_at",
+            "timestamp without time zone",
+            false,
+            null
+          ]
+        ],
+        "primary_key": [
+          "farms_pkey",
+          [
+            "id"
+          ]
+        ],
+        "unique_constraints": [
+          [
+            "uq_farms_org_name",
+            [
+              "org_id",
+              "name"
+            ]
+          ]
+        ],
+        "foreign_keys": [
+          [
+            "farms_org_id_fkey",
+            [
+              "org_id"
+            ],
+            "public",
+            "organizations",
+            [
+              "id"
+            ],
+            {}
+          ]
+        ],
+        "indexes": [
+          [
+            "ix_farms_org_id",
+            false,
+            [
+              "org_id"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_farms_org_name",
+            false,
+            [
+              "org_id",
+              "name"
+            ],
+            [],
+            null
+          ],
+          [
+            "uq_farms_org_name",
+            true,
+            [
+              "org_id",
+              "name"
+            ],
+            [],
+            "uq_farms_org_name"
+          ]
+        ],
+        "geometry_columns": [
+          [
+            "geom",
+            "POINT",
+            4326,
+            2
+          ]
+        ]
+      },
+      {
+        "name": "fields",
+        "row_level_security": false,
+        "columns": [
+          [
+            1,
+            "id",
+            "character varying(64)",
+            false,
+            null
+          ],
+          [
+            2,
+            "org_id",
+            "character varying(64)",
+            false,
+            null
+          ],
+          [
+            3,
+            "farm_id",
+            "character varying(64)",
+            false,
+            null
+          ],
+          [
+            4,
+            "name",
+            "character varying(200)",
+            false,
+            null
+          ],
+          [
+            5,
+            "area_mu",
+            "double precision",
+            true,
+            null
+          ],
+          [
+            6,
+            "centroid_lon",
+            "double precision",
+            true,
+            null
+          ],
+          [
+            7,
+            "centroid_lat",
+            "double precision",
+            true,
+            null
+          ],
+          [
+            8,
+            "boundary_geojson",
+            "text",
+            true,
+            null
+          ],
+          [
+            9,
+            "geom",
+            "geometry(MultiPolygon,4326)",
+            true,
+            null
+          ],
+          [
+            10,
+            "created_at",
+            "timestamp without time zone",
+            false,
+            null
+          ],
+          [
+            11,
+            "updated_at",
+            "timestamp without time zone",
+            false,
+            null
+          ],
+          [
+            12,
+            "field_code",
+            "character varying(160)",
+            true,
+            null
+          ],
+          [
+            13,
+            "source_file",
+            "character varying(500)",
+            true,
+            null
+          ],
+          [
+            14,
+            "source_layer",
+            "character varying(200)",
+            true,
+            null
+          ],
+          [
+            15,
+            "need_manual_review",
+            "boolean",
+            false,
+            "false"
+          ]
+        ],
+        "primary_key": [
+          "fields_pkey",
+          [
+            "id"
+          ]
+        ],
+        "unique_constraints": [
+          [
+            "uq_fields_farm_name",
+            [
+              "farm_id",
+              "name"
+            ]
+          ]
+        ],
+        "foreign_keys": [
+          [
+            "fields_farm_id_fkey",
+            [
+              "farm_id"
+            ],
+            "public",
+            "farms",
+            [
+              "id"
+            ],
+            {}
+          ],
+          [
+            "fields_org_id_fkey",
+            [
+              "org_id"
+            ],
+            "public",
+            "organizations",
+            [
+              "id"
+            ],
+            {}
+          ]
+        ],
+        "indexes": [
+          [
+            "ix_fields_farm_id",
+            false,
+            [
+              "farm_id"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_fields_org_farm",
+            false,
+            [
+              "org_id",
+              "farm_id"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_fields_org_id",
+            false,
+            [
+              "org_id"
+            ],
+            [],
+            null
+          ],
+          [
+            "uq_fields_farm_name",
+            true,
+            [
+              "farm_id",
+              "name"
+            ],
+            [],
+            "uq_fields_farm_name"
+          ]
+        ],
+        "geometry_columns": [
+          [
+            "geom",
+            "MULTIPOLYGON",
+            4326,
+            2
+          ]
+        ]
+      },
+      {
+        "name": "growing_seasons",
+        "row_level_security": false,
+        "columns": [
+          [
+            1,
+            "id",
+            "character varying(64)",
+            false,
+            null
+          ],
+          [
+            2,
+            "org_id",
+            "character varying(64)",
+            false,
+            null
+          ],
+          [
+            3,
+            "farm_id",
+            "character varying(64)",
+            false,
+            null
+          ],
+          [
+            4,
+            "field_id",
+            "character varying(64)",
+            true,
+            null
+          ],
+          [
+            5,
+            "year",
+            "integer",
+            false,
+            null
+          ],
+          [
+            6,
+            "crop",
+            "character varying(80)",
+            false,
+            null
+          ],
+          [
+            7,
+            "season_name",
+            "character varying(160)",
+            false,
+            null
+          ],
+          [
+            8,
+            "variety_name",
+            "character varying(160)",
+            true,
+            null
+          ],
+          [
+            9,
+            "cultivation_method",
+            "character varying(160)",
+            true,
+            null
+          ],
+          [
+            10,
+            "sowing_date",
+            "date",
+            true,
+            null
+          ],
+          [
+            11,
+            "transplanting_date",
+            "date",
+            true,
+            null
+          ],
+          [
+            12,
+            "status",
+            "character varying(60)",
+            false,
+            null
+          ],
+          [
+            13,
+            "created_at",
+            "timestamp without time zone",
+            false,
+            null
+          ],
+          [
+            14,
+            "updated_at",
+            "timestamp without time zone",
+            false,
+            null
+          ]
+        ],
+        "primary_key": [
+          "growing_seasons_pkey",
+          [
+            "id"
+          ]
+        ],
+        "unique_constraints": [
+          [
+            "uq_growing_seasons_scope",
+            [
+              "farm_id",
+              "field_id",
+              "year",
+              "season_name"
+            ]
+          ]
+        ],
+        "foreign_keys": [
+          [
+            "growing_seasons_farm_id_fkey",
+            [
+              "farm_id"
+            ],
+            "public",
+            "farms",
+            [
+              "id"
+            ],
+            {}
+          ],
+          [
+            "growing_seasons_field_id_fkey",
+            [
+              "field_id"
+            ],
+            "public",
+            "fields",
+            [
+              "id"
+            ],
+            {}
+          ],
+          [
+            "growing_seasons_org_id_fkey",
+            [
+              "org_id"
+            ],
+            "public",
+            "organizations",
+            [
+              "id"
+            ],
+            {}
+          ]
+        ],
+        "indexes": [
+          [
+            "ix_growing_seasons_farm_id",
+            false,
+            [
+              "farm_id"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_growing_seasons_field_id",
+            false,
+            [
+              "field_id"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_growing_seasons_org_farm_year",
+            false,
+            [
+              "org_id",
+              "farm_id",
+              "year"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_growing_seasons_org_id",
+            false,
+            [
+              "org_id"
+            ],
+            [],
+            null
+          ],
+          [
+            "uq_growing_seasons_scope",
+            true,
+            [
+              "farm_id",
+              "field_id",
+              "year",
+              "season_name"
+            ],
+            [],
+            "uq_growing_seasons_scope"
+          ]
+        ],
+        "geometry_columns": []
+      },
+      {
+        "name": "organizations",
+        "row_level_security": false,
+        "columns": [
+          [
+            1,
+            "id",
+            "character varying(64)",
+            false,
+            null
+          ],
+          [
+            2,
+            "name",
+            "character varying(200)",
+            false,
+            null
+          ],
+          [
+            3,
+            "created_at",
+            "timestamp without time zone",
+            false,
+            null
+          ],
+          [
+            4,
+            "updated_at",
+            "timestamp without time zone",
+            false,
+            null
+          ]
+        ],
+        "primary_key": [
+          "organizations_pkey",
+          [
+            "id"
+          ]
+        ],
+        "unique_constraints": [
+          [
+            "organizations_name_key",
+            [
+              "name"
+            ]
+          ]
+        ],
+        "foreign_keys": [],
+        "indexes": [
+          [
+            "organizations_name_key",
+            true,
+            [
+              "name"
+            ],
+            [],
+            "organizations_name_key"
+          ]
+        ],
+        "geometry_columns": []
+      },
+      {
+        "name": "soil_sample_points",
+        "row_level_security": false,
+        "columns": [
+          [
+            1,
+            "id",
+            "character varying(64)",
+            false,
+            null
+          ],
+          [
+            2,
+            "org_id",
+            "character varying(64)",
+            false,
+            null
+          ],
+          [
+            3,
+            "farm_id",
+            "character varying(64)",
+            false,
+            null
+          ],
+          [
+            4,
+            "field_id",
+            "character varying(64)",
+            true,
+            null
+          ],
+          [
+            5,
+            "season_id",
+            "character varying(64)",
+            true,
+            null
+          ],
+          [
+            6,
+            "sample_code",
+            "character varying(160)",
+            false,
+            null
+          ],
+          [
+            7,
+            "raw_code",
+            "character varying(160)",
+            true,
+            null
+          ],
+          [
+            8,
+            "admin_code_sample_id",
+            "character varying(160)",
+            true,
+            null
+          ],
+          [
+            9,
+            "lon",
+            "double precision",
+            false,
+            null
+          ],
+          [
+            10,
+            "lat",
+            "double precision",
+            false,
+            null
+          ],
+          [
+            11,
+            "geom",
+            "geometry(Point,4326)",
+            true,
+            null
+          ],
+          [
+            12,
+            "geom_wkt",
+            "text",
+            true,
+            null
+          ],
+          [
+            13,
+            "projected_x",
+            "double precision",
+            true,
+            null
+          ],
+          [
+            14,
+            "projected_y",
+            "double precision",
+            true,
+            null
+          ],
+          [
+            15,
+            "ph",
+            "double precision",
+            true,
+            null
+          ],
+          [
+            16,
+            "organic_matter_g_kg",
+            "double precision",
+            true,
+            null
+          ],
+          [
+            17,
+            "alkali_hydrolyzable_n_mg_kg",
+            "double precision",
+            true,
+            null
+          ],
+          [
+            18,
+            "available_k_mg_kg",
+            "double precision",
+            true,
+            null
+          ],
+          [
+            19,
+            "available_p_mg_kg",
+            "double precision",
+            true,
+            null
+          ],
+          [
+            20,
+            "total_n_g_kg",
+            "double precision",
+            true,
+            null
+          ],
+          [
+            21,
+            "total_k_g_kg",
+            "double precision",
+            true,
+            null
+          ],
+          [
+            22,
+            "total_p_g_kg",
+            "double precision",
+            true,
+            null
+          ],
+          [
+            23,
+            "source_file",
+            "character varying(500)",
+            true,
+            null
+          ],
+          [
+            24,
+            "sampled_at",
+            "date",
+            true,
+            null
+          ],
+          [
+            25,
+            "confidence_level",
+            "character varying(40)",
+            false,
+            null
+          ],
+          [
+            26,
+            "need_manual_review",
+            "boolean",
+            false,
+            null
+          ],
+          [
+            27,
+            "created_at",
+            "timestamp without time zone",
+            false,
+            null
+          ],
+          [
+            28,
+            "updated_at",
+            "timestamp without time zone",
+            false,
+            null
+          ]
+        ],
+        "primary_key": [
+          "soil_sample_points_pkey",
+          [
+            "id"
+          ]
+        ],
+        "unique_constraints": [
+          [
+            "soil_sample_points_sample_code_key",
+            [
+              "sample_code"
+            ]
+          ]
+        ],
+        "foreign_keys": [
+          [
+            "soil_sample_points_farm_id_fkey",
+            [
+              "farm_id"
+            ],
+            "public",
+            "farms",
+            [
+              "id"
+            ],
+            {}
+          ],
+          [
+            "soil_sample_points_field_id_fkey",
+            [
+              "field_id"
+            ],
+            "public",
+            "fields",
+            [
+              "id"
+            ],
+            {}
+          ],
+          [
+            "soil_sample_points_org_id_fkey",
+            [
+              "org_id"
+            ],
+            "public",
+            "organizations",
+            [
+              "id"
+            ],
+            {}
+          ],
+          [
+            "soil_sample_points_season_id_fkey",
+            [
+              "season_id"
+            ],
+            "public",
+            "growing_seasons",
+            [
+              "id"
+            ],
+            {}
+          ]
+        ],
+        "indexes": [
+          [
+            "ix_soil_sample_points_farm_id",
+            false,
+            [
+              "farm_id"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_soil_sample_points_farm_sample",
+            false,
+            [
+              "farm_id",
+              "sample_code"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_soil_sample_points_field_id",
+            false,
+            [
+              "field_id"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_soil_sample_points_org_farm_field",
+            false,
+            [
+              "org_id",
+              "farm_id",
+              "field_id"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_soil_sample_points_org_id",
+            false,
+            [
+              "org_id"
+            ],
+            [],
+            null
+          ],
+          [
+            "ix_soil_sample_points_season_id",
+            false,
+            [
+              "season_id"
+            ],
+            [],
+            null
+          ],
+          [
+            "soil_sample_points_sample_code_key",
+            true,
+            [
+              "sample_code"
+            ],
+            [],
+            "soil_sample_points_sample_code_key"
+          ]
+        ],
+        "geometry_columns": [
+          [
+            "geom",
+            "POINT",
+            4326,
+            2
+          ]
+        ]
+      },
+      {
+        "name": "users",
+        "row_level_security": false,
+        "columns": [
+          [
+            1,
+            "id",
+            "character varying(64)",
+            false,
+            null
+          ],
+          [
+            2,
+            "org_id",
+            "character varying(64)",
+            false,
+            null
+          ],
+          [
+            3,
+            "username",
+            "character varying(120)",
+            false,
+            null
+          ],
+          [
+            4,
+            "display_name",
+            "character varying(120)",
+            true,
+            null
+          ],
+          [
+            5,
+            "role",
+            "character varying(60)",
+            false,
+            null
+          ],
+          [
+            6,
+            "created_at",
+            "timestamp without time zone",
+            false,
+            null
+          ],
+          [
+            7,
+            "updated_at",
+            "timestamp without time zone",
+            false,
+            null
+          ]
+        ],
+        "primary_key": [
+          "users_pkey",
+          [
+            "id"
+          ]
+        ],
+        "unique_constraints": [
+          [
+            "users_username_key",
+            [
+              "username"
+            ]
+          ]
+        ],
+        "foreign_keys": [
+          [
+            "users_org_id_fkey",
+            [
+              "org_id"
+            ],
+            "public",
+            "organizations",
+            [
+              "id"
+            ],
+            {}
+          ]
+        ],
+        "indexes": [
+          [
+            "ix_users_org_id",
+            false,
+            [
+              "org_id"
+            ],
+            [],
+            null
+          ],
+          [
+            "users_username_key",
+            true,
+            [
+              "username"
+            ],
+            [],
+            "users_username_key"
+          ]
+        ],
+        "geometry_columns": []
+      }
+    ]
+  }
+}

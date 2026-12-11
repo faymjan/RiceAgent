@@ -1,0 +1,21 @@
+{
+  "source_commit": "e1276f97b17ef2a70b7eacb644f86cd0df568d00",
+  "service_version": "0.1.0",
+  "hash_policy": "sha256-utf8-lf",
+  "request_ref": "fixtures/external_api_examples/phenology_predict_request.json",
+  "golden_ref": "fixtures/algorithm_golden_cases/phenology/valid_request.json",
+  "history_ref": "docs/algorithm_integration_handoff/phenology.md",
+  "files": {
+    "fixtures/external_api_examples/phenology_predict_request.json": "7de7333c1fd16e634b7d5febcead8485533e76768c18c2a1de3c9dc46ae8479e",
+    "fixtures/algorithm_golden_cases/phenology/valid_request.json": "d00cec707cacaf9e256ad180d1aa04ba630663a771384a342088bb2206a53761",
+    "rice_phenology_algorithm/main.py": "458b8f617fb5a68644fd131ac33d94e202cd4704775c7a3321f7e5f73b9d6a4b",
+    "rice_phenology_algorithm/java_core/RiceDeve.java": "4bd26e0d6f04198453878da457509d5384441431eccbf81673a79b52b16b94a4",
+    "rice_phenology_algorithm/java_core/RiceDeveRunner.java": "d23c623a02b51d5e85c0742050ec82f2b35e510cf2a8b78b434548cff9857b02",
+    "rice_phenology_algorithm/web/index.html": "9162f91a402bce732e5a7d08f0e4ad2215667607cb370ff7772d2bdf75b1461a",
+    "rice_phenology_algorithm/web/app.js": "f928dd05545f62639228a8e270e436463a4621d089c350d1f3493e5b24da7596",
+    "rice_phenology_algorithm/tests/test_service.py": "048e67a71a5118b827d9e87a4ef494c8249b3571831faf2d18801b79af16e611",
+    "docs/algorithm_integration_handoff/phenology.md": "43c52bdc54fd0147a016ddc625b18a34f10aebbb068cf82cccb2b04cc4930524"
+  },
+  "classification": "B_EXISTING_CONTROLLED_TEST_SET",
+  "production_ready": "BLOCKED_PARAMETER_PROVENANCE"
+}

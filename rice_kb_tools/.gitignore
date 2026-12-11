@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+results/
+output/*
+# Candidate parameter outputs are tracked (governance artifacts, not generated embeddings)
+!output/jiangsu_candidate_params/

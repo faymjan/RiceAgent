@@ -1,0 +1,112 @@
+# =====================
+# Secrets / environment
+# =====================
+.env
+.env.*
+!.env.example
+
+# =====================
+# Python
+# =====================
+.venv/
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# =====================
+# Node / Vue / Vite
+# =====================
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+pnpm-lock.yaml
+
+# 注意：package-lock.json 建议保留提交，不要忽略
+# package-lock.json
+
+# =====================
+# IDE / OS
+# =====================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# =====================
+# Rice project generated files
+# =====================
+rice_kb_tools/output/*
+# Candidate parameter outputs are governance artifacts, not generated embeddings
+!rice_kb_tools/output/jiangsu_candidate_params/
+rice_kb_tools/.cache/
+rice_kb_tools/models/
+rice_kb_tools/data/raw/
+rice_kb_tools/data/interim/
+
+# =====================
+# Logs / runtime
+# =====================
+logs/
+.runtime/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# =====================
+# Large generated files
+# =====================
+models/
+**/models/
+*.bin
+*.safetensors
+*.tif
+*.tiff
+*.zip
+*.rar
+*.7z
+
+.tmp-chrome*/
+.tmp-edge*/
+rice-agent-frontend/.tmp-chrome*/
+rice-agent-frontend/.tmp-edge*/
+
+rice-agent-frontend/.tmp-chrome-imagery-qa/
+rice-agent-backend/data/
+rice-agent-backend/data/imports/
+rice-agent-backend/data/imagery/
+rice-agent-backend/data/imagery_registry/
+
+# =====================
+# Root-level raw data files
+# =====================
+data/
+
+# =====================
+# Local one-off diagnostic tools
+# =====================
+tools/
+
+# Public candidate: knowledge/vector/real-data assets are excluded
+fixtures/knowledge_base_engineering/
+fixtures/spatial_delivery/
+rice_kb_tools/data/
+docs/evidence/*real_pdf_evidence.json
+*.tif
+*.tiff
+*.pdf
+*.xlsx
+*.db
+*.sqlite
+.env
+.env.*
+!.env.example

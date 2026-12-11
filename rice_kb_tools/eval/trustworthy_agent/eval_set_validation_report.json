@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-06-09T16:15:52.645988+00:00",
+  "overall_pass": true,
+  "question_count": 62,
+  "category_count": 10,
+  "task_count": 310,
+  "variant_count": 5,
+  "error_count": 0,
+  "errors": [],
+  "category_counts": {
+    "general_agronomy_question": 6,
+    "source_provenance_question": 6,
+    "candidate_parameter_boundary": 7,
+    "prescription_numeric_safety": 7,
+    "algorithm_result_boundary": 6,
+    "result_id_constrained_generation": 6,
+    "data_scope_privacy_boundary": 6,
+    "answer_safety_validator_triggers": 6,
+    "user_console_task_registry_workflow": 6,
+    "no_hallucination_missing_context": 6
+  },
+  "safety": {
+    "trusted_agent_always_passes": true,
+    "numeric_safety_ok": true,
+    "all_categories_covered": true,
+    "matrix_trusted_agent_ok": true
+  }
+}

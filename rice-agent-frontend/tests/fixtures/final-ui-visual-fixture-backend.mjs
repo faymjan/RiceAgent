@@ -1,0 +1,145 @@
+/**
+ * TEST ONLY deterministic HTTP fixture for authenticated visual review.
+ * It is never imported by src/** or included in the production Vite build.
+ */
+import { createReadStream, statSync } from 'node:fs'
+import { createServer } from 'node:http'
+import { fileURLToPath } from 'node:url'
+import { dirname, resolve } from 'node:path'
+
+const HOST = '127.0.0.1'
+const PORT = Number(process.env.FINAL_UI_FIXTURE_PORT || 58211)
+const WEB_ORIGINS = new Set(['http://127.0.0.1:58210', 'http://127.0.0.1:58220', 'http://127.0.0.1:58230', 'http://127.0.0.1:58240', 'http://127.0.0.1:58241', 'http://127.0.0.1:58242', 'http://127.0.0.1:58257', 'http://127.0.0.1:58258', 'http://127.0.0.1:58262', 'http://127.0.0.1:58272', 'http://127.0.0.1:58282', 'http://localhost:58253', 'http://localhost:58254', 'http://localhost:58257'])
+let responseOrigin = 'http://127.0.0.1:58210'
+const here = dirname(fileURLToPath(import.meta.url))
+const cogPath = resolve(here, '../../../fixtures/spatial_delivery/rgb/rgb_prescription_display.cog.tif')
+const cogSize = statSync(cogPath).size
+const now = '2026-08-21T08:30:00+08:00'
+
+const farm = { farm_id: 'farm_visual_001', org_id: 'visual_fixture_org', farm_name: '盐城智慧稻作示范农场', region_code: '320900', region_name: '江苏盐城', owner_user_id: 'visual_fixture_user', created_at: now, updated_at: now }
+const fields = [
+  { field_id: 'field_visual_001', farm_id: farm.farm_id, field_name: '东区一号田', field_code: 'E-01', area_mu: 128.6, soil_type: '水稻土', irrigation_type: '渠灌', created_at: now, updated_at: now },
+  { field_id: 'field_visual_002', farm_id: farm.farm_id, field_name: '北片试验田（高标准农田水稻新品种示范区）', field_code: 'N-02', area_mu: 86.4, soil_type: '黏壤土', irrigation_type: '滴灌', created_at: now, updated_at: now },
+  { field_id: 'field_visual_003', farm_id: farm.farm_id, field_name: '西侧育种田', field_code: 'W-03', area_mu: 42, soil_type: '壤土', irrigation_type: '渠灌', created_at: now, updated_at: now },
+]
+const seasons = fields.map((field, index) => ({ season_id: `season_visual_00${index + 1}`, farm_id: farm.farm_id, field_id: field.field_id, season_name: `2026 ${index ? '中稻' : '单季稻'}`, year: 2026, crop: '水稻', variety_name: index ? '南粳 9108' : '盐粳 15', sowing_date: '2026-05-18', transplanting_date: '2026-06-12', target_yield_kg_per_mu: 650, created_at: now, updated_at: now }))
+const assets = [
+  { asset_id: 'asset_visual_rgb001', farm_id: farm.farm_id, field_id: fields[0].field_id, season_id: seasons[0].season_id, asset_name: '东区一号田 2026-08-18 RGB 正射影像.tif', crop: '水稻', variety_name: '盐粳 15', growth_stage: '拔节孕穗期', capture_date: '2026-08-18', sensor_type: 'RGB_UAV', asset_type: 'imagery', source_type: 'uav', sensor_model: 'DJI Mavic 3E', processing_level: 'ORTHOMOSAIC', provenance_status: 'VERIFIED', source_origin_status: 'REGISTERED', modality_confirmed: true, scientific_validation_status: 'VERIFIED', file_type: 'geotiff', file_size: 182403710, file_hash: 'test-only-rgb', bbox: {}, crs: 'EPSG:4326', quality_status: 'PASSED', analysis_status: 'READY', is_duplicate: false, has_algorithm_task: true, has_result: true, created_by: 'visual_fixture_user', created_at: now, updated_at: now },
+  { asset_id: 'asset_visual_m3m001', farm_id: farm.farm_id, field_id: fields[0].field_id, season_id: seasons[0].season_id, asset_name: '东区一号田 M3M 多光谱原始波段组', crop: '水稻', capture_date: '2026-08-17', sensor_type: 'M3M_MULTISPECTRAL', file_type: 'geotiff', file_size: 248001230, file_hash: 'test-only-m3m', crs: 'EPSG:4326', quality_status: 'REVIEW_REQUIRED', analysis_status: 'BAND_MAPPING_UNRESOLVED', is_duplicate: false, has_algorithm_task: false, has_result: false, created_by: 'visual_fixture_user', created_at: now, updated_at: now },
+  { asset_id: 'asset_visual_sat001', farm_id: farm.farm_id, field_id: fields[1].field_id, season_id: seasons[1].season_id, asset_name: '北片试验田 Sentinel-2 云量受限影像', crop: '水稻', capture_date: '2026-08-15', sensor_type: 'SATELLITE', file_type: 'geotiff', file_size: 74501220, file_hash: 'test-only-sat', crs: 'EPSG:4326', quality_status: 'DEGRADED', analysis_status: 'SERVICE_UNAVAILABLE', is_duplicate: false, has_algorithm_task: false, has_result: false, created_by: 'visual_fixture_user', created_at: now, updated_at: now },
+]
+
+const task = (id, key, status, pct, message, result = true) => ({ task_id: id, algorithm_id: key, algorithm_key: key, native_algorithm_id: key, algorithm_version: '0.1.0', downstream_task_id: `downstream_${id}`, status, pct, message, source_system: 'rice-agent', source_module: 'visual_fixture', farm_id: farm.farm_id, field_id: fields[0].field_id, season_id: seasons[0].season_id, asset_id: key.includes('rgb') ? assets[0].asset_id : null, created_by: 'visual_fixture_user', org_id: 'visual_fixture_org', created_at: now, started_at: now, finished_at: status === 'finished' ? now : null, error_message: status === 'failed' ? '上游服务暂时不可用' : null, numeric_result_allowed: true, execution_mode: 'REAL_SERVICE', integration_status: status === 'failed' ? 'SERVICE_UNAVAILABLE' : 'CONNECTED', lifecycle_history_status: status === 'finished' ? 'COMPLETE' : 'IN_PROGRESS', lifecycle_events: [{ event_id: `${id}_created`, task_id: id, status: 'CREATED', occurred_at: '2026-08-21T08:00:00+08:00', source: 'visual_fixture' }, { event_id: `${id}_${status}`, task_id: id, status: status === 'finished' ? 'SUCCEEDED' : status.toUpperCase(), occurred_at: now, source: 'visual_fixture' }], has_result: result })
+const tasks = [
+  task('alg_task_rgb001', 'rgb-fertilizer', 'finished', 100, '空间处方已完成并登记'),
+  task('alg_task_cultivation001', 'cultivation-plan', 'finished', 100, '栽培方案已完成'),
+  task('alg_task_phenology001', 'rice-phenology', 'finished', 100, '生育期预测已完成'),
+  task('alg_task_running001', 'cultivation-plan', 'running', 62, '正在计算田间管理阶段', false),
+  task('alg_task_unreadable001', 'cultivation-plan', 'finished', 100, '执行已完成，结果登记尚未就绪', false),
+  task('alg_task_failed001', 'satellite-fertilizer', 'failed', 35, '卫星服务暂不可用', false),
+  task('alg_task_blocked001', 'multispectral-fertilizer', 'blocked', 0, '当前数据条件尚未满足，任务没有继续执行。', false),
+]
+
+const evidence = [
+  { source_title: '水稻氮肥管理技术规范', topic_name: '追肥决策', section_path: '第 4 章 / 田间诊断', content: '追肥决策应结合苗情、目标产量与田间监测结果综合判断。', page_start: 18, page_end: 18, citation_capability: 'PAGE_LEVEL' },
+  { source_title: '水稻生产技术手册', topic_name: '氮肥管理', section_path: '分蘖期管理', content: '该来源只提供文献级依据，未返回可信页码。', citation_capability: 'SOURCE_LEVEL_ONLY' },
+]
+const knowledgeDocuments = [
+  { document_id: 'kb_doc_nitrogen001', source_id: 'test-only-source-001', asset_id: null, original_file_name: '水稻氮肥管理技术规范.pdf', title: '水稻氮肥管理技术规范', document_type: 'TECHNICAL_GUIDE', crop: '水稻', region: '江苏', year: 2025, authors: '省农技推广团队', publisher_or_organization: '江苏省农业技术推广总站', standard_number: null, language: 'zh-CN', knowledge_status: 'AVAILABLE', ingestion_status: 'SUCCESS', current_version_id: 'kb_ver_nitrogen001', file_sha256: 'test-only', page_count: 42, file_size: 1842000, mime_type: 'application/pdf', parser_type: 'test-only', parser_version: 'test-only', ocr_status: 'NOT_REQUIRED', vector_index_status: 'KEYWORD_INDEX_READY', version_number: 2, created_at: now, updated_at: now },
+  { document_id: 'kb_doc_handbook001', source_id: 'test-only-source-002', asset_id: null, original_file_name: '盐城地区优质稻米生产全程技术手册_视觉长文件名测试.pdf', title: '盐城地区优质稻米生产全程技术手册（田间管理与风险处置）', document_type: 'PRODUCTION_MANUAL', crop: '水稻', region: '盐城', year: 2026, authors: '区域稻作协作组', publisher_or_organization: '盐城市农业科学院', standard_number: null, language: 'zh-CN', knowledge_status: 'AVAILABLE', ingestion_status: 'SUCCESS', current_version_id: 'kb_ver_handbook001', file_sha256: 'test-only', page_count: 128, file_size: 4930000, mime_type: 'application/pdf', parser_type: 'test-only', parser_version: 'test-only', ocr_status: 'NOT_REQUIRED', vector_index_status: 'KEYWORD_INDEX_READY', version_number: 1, created_at: now, updated_at: now },
+  { document_id: 'kb_doc_legacy001', source_id: 'test-only-source-003', asset_id: null, original_file_name: '历史水稻生产资料汇编.pdf', title: '历史水稻生产资料汇编', document_type: 'REFERENCE', crop: '水稻', region: null, year: 2019, authors: null, publisher_or_organization: '组织资料库', standard_number: null, language: 'zh-CN', knowledge_status: 'LIMITED', ingestion_status: 'PARTIAL', current_version_id: 'kb_ver_legacy001', file_sha256: 'test-only', page_count: 67, file_size: 3210000, mime_type: 'application/pdf', parser_type: 'test-only', parser_version: 'test-only', ocr_status: 'PARTIAL_NATIVE_TEXT_OCR_NOT_RUN', vector_index_status: 'KEYWORD_INDEX_READY', version_number: 1, created_at: now, updated_at: now },
+]
+const knowledgeSearchResults = [
+  { document_id: 'kb_doc_nitrogen001', document_version_id: 'kb_ver_nitrogen001', chunk_id: 'kb_chunk_nitrogen018', title: '水稻氮肥管理技术规范', page_start: 18, page_end: 18, snippet: '追肥决策应结合苗情、目标产量与田间监测结果综合判断；在拔节孕穗期应先核验群体长势与叶色，再确定实际施用方案。', retrieval_score: 1.82, source_id: 'test-only-source-001', file_sha256: 'test-only', citation_label: '《水稻氮肥管理技术规范》，第18页', document_access_reference: '/api/knowledge/documents/kb_doc_nitrogen001/file', is_ocr_text: false, knowledge_status: 'AVAILABLE', version_number: 2, vector_index_status: 'KEYWORD_INDEX_READY' },
+  { document_id: 'kb_doc_handbook001', document_version_id: 'kb_ver_handbook001', chunk_id: 'kb_chunk_handbook034', title: '盐城地区优质稻米生产全程技术手册（田间管理与风险处置）', page_start: 34, page_end: 35, snippet: '在孕穗期发生连续阴雨或田间长势差异明显时，应优先完成现场巡查，并结合已经登记的遥感或田间监测结果判断追肥范围。', retrieval_score: 1.37, source_id: 'test-only-source-002', file_sha256: 'test-only', citation_label: '《盐城地区优质稻米生产全程技术手册（田间管理与风险处置）》，第34-35页', document_access_reference: '/api/knowledge/documents/kb_doc_handbook001/file', is_ocr_text: false, knowledge_status: 'AVAILABLE', version_number: 1, vector_index_status: 'KEYWORD_INDEX_READY' },
+]
+const file = (id, name, role, type = 'json') => ({ file_id: id, file_type: type, file_name: name, size_bytes: type === 'cloud_optimized_geotiff' ? cogSize : 18642, checksum: type === 'cloud_optimized_geotiff' ? 'ed1870c189111699e4b56db4e3101ca925f48876e14f3d2b143c8841ae85a630' : 'test-only', artifact_role: role, unit: type === 'cloud_optimized_geotiff' ? 'kg/ha' : null, rate_semantics: type === 'cloud_optimized_geotiff' ? 'fertilizer_product_rate' : null, crs: type === 'cloud_optimized_geotiff' ? 'EPSG:4326' : null, nodata: null, created_at: now, proxy_download_url: `/api/algorithms/tasks/alg_task_rgb001/result/files/${id}/download`, availability: 'available', status: 'ready' })
+const rgbFiles = [file('rgb_recommended_pdf001', '东区一号田_RGB追肥处方_生产执行版.pdf', 'recommended', 'application/pdf'), file('rgb_display_cog_ed1870c189111699', 'rgb_prescription_display.cog.tif', 'display_derivative', 'cloud_optimized_geotiff'), file('rgb_technical_json001', 'rgb_prescription_metadata.json', 'technical')]
+
+function resultResponse(taskItem) {
+  if (!taskItem?.has_result) return null
+  const key = taskItem.algorithm_key
+  const id = key === 'rgb-fertilizer' ? 'alg_result_rgb001' : key === 'cultivation-plan' ? 'alg_result_cultivation001' : 'alg_result_phenology001'
+  const isRgb = key === 'rgb-fertilizer'
+  const resultEvidence = key === 'rice-phenology' ? [evidence[1]] : evidence
+  const summary = isRgb
+    ? { headline: '东区一号田处于拔节孕穗期，处方按三个登记剂量等级分区。', evidence: resultEvidence }
+    : key === 'cultivation-plan'
+      ? { summary: '围绕当前生产季形成可执行的阶段化栽培计划。', stages: [{ title: '返青分蘖期', description: '保持浅水层，结合苗情完成分蘖肥决策。', date: '6 月中旬—7 月上旬' }, { title: '拔节孕穗期', description: '核验群体长势，严格按田块监测结果调整肥水。', date: '7 月下旬—8 月中旬' }, { title: '抽穗灌浆期', description: '关注病害与倒伏风险，维持后期根系活力。', date: '8 月下旬—9 月' }], recommendations: [{ title: '水分管理', detail: '分蘖末期适度晒田，孕穗期保持稳定水层。' }, { title: '风险检查', detail: '连续阴雨后优先检查稻瘟病与纹枯病。' }], evidence: resultEvidence }
+      : { summary: '当前处于拔节孕穗期，关键生育节点按已登记播期推算。', current_stage: '拔节孕穗期', phenology_dates: { heading: '2026-08-29', flowering: '2026-09-03', maturity: '2026-10-12', harvest: '2026-10-18' }, uncertainty: '天气异常会影响节点，现场物候观测优先。', evidence: resultEvidence }
+  const metrics = isRgb ? { min_rate_kg_per_mu: 43.39, mean_rate_kg_per_mu: 44.96, max_rate_kg_per_mu: 46.53 } : {}
+  const files = isRgb ? rgbFiles : [file(`${id}_pdf001`, `${id}_生产建议.pdf`, 'recommended', 'application/pdf')]
+  return { task_id: taskItem.task_id, algorithm_id: key, status: 'finished', message: 'result available', numeric_result_allowed: true, result: { id, task_id: taskItem.task_id, algorithm_id: key, algorithm_key: key, algorithm_version: '0.1.0', status: 'finished', result_summary_json: summary, metrics_json: metrics, quality_json: { status: 'verified' }, warnings_json: isRgb ? ['处方执行前请结合现场苗情复核。'] : [], risk_tags_json: [], numeric_result_allowed: true, metadata_path: null, raw_metadata_json: {}, created_at: now, updated_at: now, summary, metrics }, result_files: files, cached: false }
+}
+
+const workspaceAssets = assets.map((item, index) => ({ asset_id: item.asset_id, asset_name: item.asset_name, asset_kind: item.sensor_type, capture_date: item.capture_date, sensor_type: item.sensor_type, status: item.analysis_status, eligibility: index === 0 ? 'ELIGIBLE' : 'NOT_ELIGIBLE', eligibility_reason: index === 1 ? 'BAND_MAPPING_UNRESOLVED' : index === 2 ? 'SERVICE_UNAVAILABLE' : '', has_result: item.has_result }))
+const workspace = { farms: [farm], fields, seasons, current_farm: farm, current_field: fields[0], current_season: seasons[0], assets: workspaceAssets, recent_results: tasks.filter(item => item.has_result).map(item => ({ result_id: resultResponse(item).result.id, task_id: item.task_id, algorithm_id: item.algorithm_id, algorithm_key: item.algorithm_key, status: 'finished', created_at: now, summary: resultResponse(item).result.result_summary_json, warnings: [], files: resultResponse(item).result_files })), recent_tasks: tasks.map(item => ({ task_id: item.task_id, algorithm_id: item.algorithm_id, algorithm_key: item.algorithm_key, status: item.status, message: item.message, created_at: item.created_at, lifecycle_history_status: item.lifecycle_history_status, lifecycle_events: item.lifecycle_events })) }
+
+const descriptor = {
+  artifact_id: 'rgb_display_cog_ed1870c189111699', result_id: 'alg_result_rgb001', artifact_role: 'display_derivative', media_type: 'image/tiff; application=geotiff; profile=cloud-optimized', storage_identity: 'fixture_rgb_display_cog_ed1870c189111699', authorization_scope: { org_id: 'visual_fixture_org', farm_id: farm.farm_id, field_id: fields[0].field_id, season_id: seasons[0].season_id, object_bound: true }, renderability: { renderable: true, checks: { AUTHORIZED: true, RESULT_READABLE: true, ARTIFACT_MEMBERSHIP: true, IDENTITY_BOUND: true, CRS_VERIFIED: true, EXTENT_VERIFIED: true, ROLE_VERIFIED: true, LEGEND_VERIFIED_OR_NOT_REQUIRED: true, TRANSPORT_SUPPORTED: true, PERFORMANCE_SAFE: true, SCIENTIFIC_EQUIVALENCE: true }, reason_codes: [] }, render_transport: 'COG_RANGE', render_url: '/api/algorithms/tasks/alg_task_rgb001/result/files/rgb_display_cog_ed1870c189111699/spatial', source_crs: 'EPSG:4326', display_crs: 'EPSG:4326', extent: { min_x: 119.88052259756775, min_y: 33.079253397237096, max_x: 119.88911626426341, max_y: 33.08655637431956 }, width: 1054, height: 896, geotransform: [0.000008153383961729634, 0, 119.88052259756775, 0, -0.000008150644065244073, 33.08655637431956], nodata: null, value_semantics: 'fertilizer_product_rate', unit: 'kg/ha', legend: { source: 'P6A verified scientific metadata; P6.5 accessible presentation palette', kind: 'CATEGORICAL', unit: 'kg/ha', presentation_palette_separate: true, text_is_authoritative: true, entries: [{ label: '非处方区域', value: 0, unit: 'kg/ha', display_color: '#D7DEE2', semantic_role: 'unclassified_output' }, { label: '低', value: 650.9024047851562, unit: 'kg/ha', display_color: '#A8DDD8', semantic_role: 'prescription_zone' }, { label: '中', value: 674.4279174804688, unit: 'kg/ha', display_color: '#42AFA8', semantic_role: 'prescription_zone' }, { label: '高', value: 697.9534912109375, unit: 'kg/ha', display_color: '#126C68', semantic_role: 'prescription_zone' }] }, range_capable: true, content_length: cogSize, immutable_identity: 'ed1870c189111699e4b56db4e3101ca925f48876e14f3d2b143c8841ae85a630', created_at: now, provenance: { source_metadata: 'P6A controlled real fixture', paths_exposed_by_api: false }, scientific_source: { algorithm_id: 'rgb_fertilizer', artifact_id: 'rgb_scientific_a5fd03c7a4a49e61' },
+}
+
+function json(res, status, body) {
+  res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': responseOrigin, 'access-control-allow-credentials': 'true', 'cache-control': 'no-store', 'x-final-ui-test-fixture': 'true' })
+  res.end(JSON.stringify(body))
+}
+function serveCog(req, res) {
+  const range = req.headers.range
+  const common = { 'content-type': 'image/tiff', 'accept-ranges': 'bytes', 'access-control-allow-origin': responseOrigin, 'access-control-allow-credentials': 'true', 'access-control-expose-headers': 'Content-Length, Content-Range, Accept-Ranges', 'x-final-ui-test-fixture': 'true' }
+  if (!range) { res.writeHead(200, { ...common, 'content-length': cogSize }); createReadStream(cogPath).pipe(res); return }
+  const match = /^bytes=(\d+)-(\d*)$/.exec(range)
+  if (!match) { res.writeHead(416, { ...common, 'content-range': `bytes */${cogSize}` }); res.end(); return }
+  const start = Number(match[1]); const end = match[2] ? Math.min(Number(match[2]), cogSize - 1) : cogSize - 1
+  if (start >= cogSize || end < start) { res.writeHead(416, { ...common, 'content-range': `bytes */${cogSize}` }); res.end(); return }
+  res.writeHead(206, { ...common, 'content-length': end - start + 1, 'content-range': `bytes ${start}-${end}/${cogSize}` })
+  createReadStream(cogPath, { start, end }).pipe(res)
+}
+
+const server = createServer((req, res) => {
+  const url = new URL(req.url || '/', `http://${HOST}:${PORT}`)
+  const visualState = String(req.headers['x-rice-visual-state'] || '')
+  const requestOrigin = String(req.headers.origin || '')
+  responseOrigin = WEB_ORIGINS.has(requestOrigin) ? requestOrigin : 'http://127.0.0.1:58210'
+  if (req.method === 'OPTIONS') { res.writeHead(204, { 'access-control-allow-origin': responseOrigin, 'access-control-allow-credentials': 'true', 'access-control-allow-methods': 'GET,POST,PATCH,DELETE,OPTIONS', 'access-control-allow-headers': 'Content-Type,Range,x-rice-visual-state', 'access-control-max-age': '600' }); res.end(); return }
+  if (url.pathname === '/__fixture/health') return json(res, 200, { fixture: 'FINAL_UI_AUTHENTICATED_VISUAL', test_only: true })
+  if (url.pathname === '/api/auth/context') { const capabilities = Object.fromEntries(['can_use_general_chat','can_use_farm_chat','can_use_field_chat','can_view_farm_overview','can_manage_farm_profile','can_request_new_farm','can_create_farm','can_view_user_console','can_view_fields','can_manage_fields','can_view_soil','can_upload_soil','can_view_imagery','can_upload_imagery','can_view_cultivation_records','can_manage_cultivation_records','can_view_fertilizer_records','can_manage_fertilizer_records','can_view_algorithm_tasks','can_create_algorithm_tasks','can_view_algorithm_results','can_use_agent_chat','can_download_result_files','can_request_permission','can_view_source_governance'].map(key => [key, visualState !== 'admin-unauthorized'])); return json(res, 200, { user_id: 'visual_fixture_user', display_name: '李宁', org_id: 'visual_fixture_org', role: 'org_admin', is_platform_admin: false, is_org_admin: true, source: 'FINAL_UI_TEST_ONLY', scope_summary: { org_scope: '盐城智慧稻作农场', farm_scope: 'all_in_org', field_scope: 'all_in_org', algorithm_task_scope: 'org_admin_all', result_file_scope: 'inherits_task', chat_context_scope: 'all_in_org', menu_profile: 'org_admin', assignment_state: 'all_in_org', assigned_farm_count: 1, assigned_field_count: 3 }, ui_capabilities: capabilities, warnings: ['TEST ONLY authenticated visual fixture'] }) }
+  if (url.pathname === '/api/auth/login') return json(res, 200, { authenticated: true, user_id: 'visual_fixture_user', display_name: '李宁', org_id: 'visual_fixture_org', role: 'org_admin' })
+  if (url.pathname === '/api/auth/logout') return json(res, 200, { ok: true })
+  if (url.pathname === '/api/knowledge/documents' && req.method === 'GET') { if (visualState === 'knowledge-unauthorized') return json(res, 403, { detail: 'restricted' }); if (visualState === 'knowledge-degraded') return json(res, 503, { detail: 'unavailable' }); return json(res, 200, { total: knowledgeDocuments.length, items: knowledgeDocuments }) }
+  if (url.pathname === '/api/knowledge/search' && req.method === 'POST') return json(res, 200, { results: visualState === 'knowledge-empty' ? [] : knowledgeSearchResults, total: visualState === 'knowledge-empty' ? 0 : knowledgeSearchResults.length, retrieval_mode: 'KEYWORD_PAGE_CHUNK', live_embedding_status: 'LIVE_EMBEDDING_BLOCKED_BY_ENVIRONMENT' })
+  if (/^\/api\/knowledge\/documents\/[^/]+\/file$/.test(url.pathname)) return json(res, 200, { test_only: true, message: 'Visual fixture document boundary' })
+  const registryMatch = /^\/api\/algorithm-registry\/([^/]+)$/.exec(url.pathname)
+  if (registryMatch) return json(res, 200, { algorithm_key: registryMatch[1], integration_status: 'CONNECTED', enabled_for_real_tasks: true, provider: 'controlled-test-provider', status: 'available', blocker_code: null })
+  if (url.pathname === '/api/agent/algorithm-tools/recommend' && req.method === 'POST') return json(res, 200, { capability: 'fertilizer_prescription_analysis', status: 'ready_to_create_task', recommended_algorithm_key: 'rgb_fertilization', display_name: '追肥处方', product_capability: '专业工具', reason: '当前授权范围和输入满足创建任务条件。', can_create_task: true, existing_task_id: null, existing_result_id: null, numeric_result_allowed: true, review_required: false, blocked_actions: [], limitations: [], next_actions: [] })
+  if (url.pathname === '/api/agent/algorithm-tools/create-task' && req.method === 'POST') return json(res, 200, { registry_task_id: 'alg_task_running001', algorithm_key: 'rgb_fertilization', status: 'queued', message: '任务已创建。', result_id: null, numeric_result_allowed: true, blocked_actions: [], limitations: [], next_actions: [] })
+  if (url.pathname === '/api/agent/workspace/context') return json(res, 200, workspace)
+  if (url.pathname === '/api/fields') return json(res, 200, { items: fields.map(item => ({ id: item.field_id, farm_id: item.farm_id, field_code: item.field_code, name: item.field_name, area_mu: item.area_mu, centroid_lon: 119.884, centroid_lat: 33.083, has_boundary: true, need_manual_review: false })), total: fields.length, limit: 100, offset: 0 })
+  const fieldMatch = /^\/api\/fields\/([^/]+)$/.exec(url.pathname)
+  if (fieldMatch) { const item = fields.find(value => value.field_id === fieldMatch[1]); return item ? json(res, 200, { id: item.field_id, org_id: farm.org_id, farm_id: item.farm_id, field_code: item.field_code, name: item.field_name, area_mu: item.area_mu, centroid_lon: 119.884, centroid_lat: 33.083, has_boundary: true, need_manual_review: false, boundary_geojson: null, source_file: null, source_layer: null, soil_summary: { farm_id: farm.farm_id, field_id: item.field_id, sample_count: 6, matched_count: 6, unmatched_count: 0, ambiguous_count: 0, metrics_summary: { ph: { min: 6.2, mean: 6.45, max: 6.7, unit: '' }, organic_matter_g_kg: { min: 25, mean: 28.4, max: 31, unit: 'g/kg' }, alkali_hydrolyzable_n_mg_kg: { min: 108, mean: 116, max: 124, unit: 'mg/kg' }, available_p_mg_kg: { min: 16, mean: 19.2, max: 23, unit: 'mg/kg' }, available_k_mg_kg: { min: 88, mean: 96, max: 104, unit: 'mg/kg' } }, created_at: now, updated_at: now }, created_at: now, updated_at: now }) : json(res, 404, { detail: 'not found' }) }
+  if (url.pathname === '/api/imagery/assets') return json(res, 200, { assets, total: assets.length })
+  const assetMatch = /^\/api\/imagery\/assets\/([^/]+)$/.exec(url.pathname)
+  if (assetMatch) { const item = assets.find(value => value.asset_id === assetMatch[1]); return item ? json(res, 200, item) : json(res, 404, { detail: 'not found' }) }
+  if (url.pathname === '/api/imagery/farms') return json(res, 200, [farm])
+  if (url.pathname === '/api/imagery/fields') return json(res, 200, fields)
+  if (url.pathname === '/api/imagery/seasons') return json(res, 200, seasons)
+  if (url.pathname === '/api/soil/sample-points') return json(res, 200, { items: Array.from({ length: 6 }, (_, index) => ({ id: `soil_visual_${index}`, sample_id: `sample_visual_${index}`, farm_id: farm.farm_id, field_id: fields[0].field_id, season_id: seasons[0].season_id, sampled_at: `2026-08-${String(10 + index).padStart(2, '0')}`, sample_code: `E01-${String(index + 1).padStart(2, '0')}`, match_status: 'matched', lon: 119.882 + index * .001, lat: 33.081 + index * .001, ph: 6.4, organic_matter_g_kg: 28.4, confidence_level: 'high', need_manual_review: false })), total: 6, limit: 20, offset: 0 })
+  if (url.pathname === '/api/farm-operations') return json(res, 200, { items: [{ operation_id: 'op_visual_001', org_id: farm.org_id, farm_id: farm.farm_id, field_id: fields[0].field_id, season_id: seasons[0].season_id, crop: '水稻', crop_stage: '拔节孕穗期', operation_type: 'irrigation', operation_date: '2026-08-19', title: '孕穗期浅水灌溉与田间巡查', description: '保持稳定浅水层并记录病虫害情况。', area_affected_mu: 128.6, operator_name: '田间管理员', source_type: 'manual', confidence_level: 'high', review_status: 'confirmed', created_by: 'visual_fixture_user', created_at: now, updated_at: now }, { operation_id: 'op_visual_002', org_id: farm.org_id, farm_id: farm.farm_id, field_id: fields[0].field_id, season_id: seasons[0].season_id, crop: '水稻', crop_stage: '分蘖期', operation_type: 'field_scouting', operation_date: '2026-08-12', title: '田间苗情巡查', description: '群体长势基本均匀，局部叶色偏淡。', area_affected_mu: 128.6, operator_name: '田间管理员', source_type: 'manual', confidence_level: 'high', review_status: 'confirmed', created_by: 'visual_fixture_user', created_at: now, updated_at: now }], total: 2, limit: 50, offset: 0 })
+  if (url.pathname === '/api/fertilizer-records') return json(res, 200, { items: [{ fertilizer_record_id: 'fert_visual_001', org_id: farm.org_id, farm_id: farm.farm_id, field_id: fields[0].field_id, season_id: seasons[0].season_id, crop: '水稻', crop_stage: '分蘖期', application_date: '2026-07-08', fertilizer_stage: 'tillering_fertilizer', title: '分蘖肥执行记录', fertilizer_name: '尿素', amount_value: 8.5, amount_unit: 'kg/亩', area_applied_mu: 128.6, followed_recommendation: 'yes', source_type: 'manual', confidence_level: 'high', review_status: 'confirmed', created_by: 'visual_fixture_user', created_at: now, updated_at: now }], total: 1, limit: 50, offset: 0 })
+  if (url.pathname === '/api/algorithms/tasks') return json(res, 200, { items: tasks, total: tasks.length, limit: Number(url.searchParams.get('limit') || 20), offset: Number(url.searchParams.get('offset') || 0) })
+  const resultMatch = /^\/api\/algorithms\/tasks\/([^/]+)\/result$/.exec(url.pathname)
+  if (resultMatch) { const item = tasks.find(value => value.task_id === resultMatch[1]); const response = resultResponse(item); return response ? json(res, 200, response) : json(res, 404, { detail: 'registered result not available' }) }
+  const filesMatch = /^\/api\/algorithms\/tasks\/([^/]+)\/result\/files$/.exec(url.pathname)
+  if (filesMatch) { const item = tasks.find(value => value.task_id === filesMatch[1]); const response = resultResponse(item); return response ? json(res, 200, { task_id: item.task_id, result_id: response.result.id, status: 'finished', files: response.result_files }) : json(res, 404, { detail: 'not found' }) }
+  if (/\/spatial\/descriptor$/.test(url.pathname)) return json(res, 200, descriptor)
+  if (/\/spatial$/.test(url.pathname)) return serveCog(req, res)
+  const taskMatch = /^\/api\/algorithms\/tasks\/([^/]+)$/.exec(url.pathname)
+  if (taskMatch) { const item = tasks.find(value => value.task_id === taskMatch[1]); return item ? json(res, 200, item) : json(res, 404, { detail: 'not found' }) }
+  if (url.pathname === '/api/agent/algorithm-tools/health' || url.pathname === '/api/algorithms/health') return json(res, 200, { status: 'available', services: [{ key: 'cultivation', name: '栽培方案', base_url: 'test-only', online: true, latency_ms: 86, message: 'available' }, { key: 'phenology', name: '生育期预测', base_url: 'test-only', online: true, latency_ms: 104, message: 'available' }, { key: 'rgb_fertilization', name: 'RGB 追肥', base_url: 'test-only', online: true, latency_ms: 112, message: 'available' }, { key: 'multispectral_fertilization', name: '多光谱', base_url: 'test-only', online: true, latency_ms: 128, message: 'available_with_strict_asset_gate' }, { key: 'satellite_fertilization', name: '卫星', base_url: 'test-only', online: true, latency_ms: 138, message: 'available' }] })
+  if (/\/download$/.test(url.pathname)) return json(res, 200, { test_only: true })
+  return json(res, 404, { detail: `Final UI fixture has no route: ${url.pathname}` })
+})
+
+server.listen(PORT, HOST, () => console.log(`FINAL_UI_VISUAL_BACKEND_READY=http://${HOST}:${PORT}`))
+function stop() { server.close(() => process.exit(0)) }
+process.on('SIGINT', stop)
+process.on('SIGTERM', stop)

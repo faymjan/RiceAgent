@@ -1,0 +1,817 @@
+{
+  "summary": {
+    "browserRuntimeSmoke": true,
+    "scenarioCount": 21,
+    "screenshotCount": 7,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "staleFrameCount": 0,
+    "expectedObjectMismatchCount": 0,
+    "keyboardBlockerCount": 0,
+    "focusLossBlockerCount": 0,
+    "missingCriticalLabelCount": 0,
+    "touchTargetP1Count": 0,
+    "productionRuntime": true,
+    "deterministicStrategy": "fresh-context; viewport-before-navigation; exact-route-state; route-selector; fonts-ready; two-frame-stability; viewport-proof; pixel-proof; route-sanity"
+  },
+  "scenarios": [
+    {
+      "id": "assistant-home",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/assistant",
+      "state": "authorized",
+      "fixtureSource": "production dist + tests/fixtures/final-ui-visual-fixture-backend.mjs (TEST ONLY)",
+      "scrollState": "top/default",
+      "focusState": "DEFAULT_THEN_KEYBOARD_TAB",
+      "expectedVisibleObject": "今天想完成什么生产任务？",
+      "expectedSelector": ".assistant-page",
+      "expectedVisibleInViewport": true,
+      "routeSanity": {
+        "pathname": "/assistant",
+        "search": "",
+        "skeletonCount": 0,
+        "overflow": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responseFailures": [],
+      "focusedElement": {
+        "tag": "BUTTON",
+        "label": "添加附件或工具"
+      },
+      "accessibility": {
+        "missingLabels": 0,
+        "missingLabelCandidates": [],
+        "criticalSmallTargets": 0,
+        "criticalSmallTargetCandidates": [],
+        "composerOccluded": false
+      },
+      "screenshotFile": "assistant-home-1440.png",
+      "screenshotSha256": "7b910187608918748815595166f9bcfc65cb47c91156470c0574b812f6f102d8",
+      "pixelProofSha256": "68a8d80302641c7b806a1adf95733a35f17f557e814b694aa6a0f29b46ed1135"
+    },
+    {
+      "id": "conversation",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/assistant/c/p9-final-conversation",
+      "state": "authorized",
+      "fixtureSource": "production dist + tests/fixtures/final-ui-visual-fixture-backend.mjs (TEST ONLY)",
+      "scrollState": "top/default",
+      "focusState": "DEFAULT_THEN_KEYBOARD_TAB",
+      "expectedVisibleObject": "最终工程验证对话",
+      "expectedSelector": ".conversation-thread",
+      "expectedVisibleInViewport": true,
+      "routeSanity": {
+        "pathname": "/assistant/c/p9-final-conversation",
+        "search": "",
+        "skeletonCount": 0,
+        "overflow": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responseFailures": [],
+      "focusedElement": {
+        "tag": "BUTTON",
+        "label": "添加附件或工具"
+      },
+      "accessibility": {
+        "missingLabels": 0,
+        "missingLabelCandidates": [],
+        "criticalSmallTargets": 0,
+        "criticalSmallTargetCandidates": [],
+        "composerOccluded": false
+      },
+      "screenshotFile": null,
+      "screenshotSha256": null,
+      "pixelProofSha256": null
+    },
+    {
+      "id": "farms",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/farms",
+      "state": "authorized",
+      "fixtureSource": "production dist + tests/fixtures/final-ui-visual-fixture-backend.mjs (TEST ONLY)",
+      "scrollState": "top/default",
+      "focusState": "DEFAULT_THEN_KEYBOARD_TAB",
+      "expectedVisibleObject": "我的农田",
+      "expectedSelector": ".farms-page",
+      "expectedVisibleInViewport": true,
+      "routeSanity": {
+        "pathname": "/farms",
+        "search": "",
+        "skeletonCount": 0,
+        "overflow": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responseFailures": [],
+      "focusedElement": {
+        "tag": "A",
+        "label": "Rice Agent 智能助手"
+      },
+      "accessibility": {
+        "missingLabels": 0,
+        "missingLabelCandidates": [],
+        "criticalSmallTargets": 0,
+        "criticalSmallTargetCandidates": [],
+        "composerOccluded": false
+      },
+      "screenshotFile": null,
+      "screenshotSha256": null,
+      "pixelProofSha256": null
+    },
+    {
+      "id": "field",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/fields/field_visual_001",
+      "state": "authorized",
+      "fixtureSource": "production dist + tests/fixtures/final-ui-visual-fixture-backend.mjs (TEST ONLY)",
+      "scrollState": "top/default",
+      "focusState": "DEFAULT_THEN_KEYBOARD_TAB",
+      "expectedVisibleObject": "东区一号田",
+      "expectedSelector": ".field-page",
+      "expectedVisibleInViewport": true,
+      "routeSanity": {
+        "pathname": "/fields/field_visual_001",
+        "search": "",
+        "skeletonCount": 0,
+        "overflow": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responseFailures": [],
+      "focusedElement": {
+        "tag": "A",
+        "label": "Rice Agent 智能助手"
+      },
+      "accessibility": {
+        "missingLabels": 0,
+        "missingLabelCandidates": [],
+        "criticalSmallTargets": 0,
+        "criticalSmallTargetCandidates": [],
+        "composerOccluded": false
+      },
+      "screenshotFile": null,
+      "screenshotSha256": null,
+      "pixelProofSha256": null
+    },
+    {
+      "id": "results",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/results",
+      "state": "authorized",
+      "fixtureSource": "production dist + tests/fixtures/final-ui-visual-fixture-backend.mjs (TEST ONLY)",
+      "scrollState": "top/default",
+      "focusState": "DEFAULT_THEN_KEYBOARD_TAB",
+      "expectedVisibleObject": "可读成果",
+      "expectedSelector": "#primary-workspace",
+      "expectedVisibleInViewport": true,
+      "routeSanity": {
+        "pathname": "/results",
+        "search": "",
+        "skeletonCount": 0,
+        "overflow": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responseFailures": [],
+      "focusedElement": {
+        "tag": "A",
+        "label": "Rice Agent 智能助手"
+      },
+      "accessibility": {
+        "missingLabels": 0,
+        "missingLabelCandidates": [],
+        "criticalSmallTargets": 0,
+        "criticalSmallTargetCandidates": [],
+        "composerOccluded": false
+      },
+      "screenshotFile": null,
+      "screenshotSha256": null,
+      "pixelProofSha256": null
+    },
+    {
+      "id": "result-detail",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/results/alg_result_rgb001",
+      "state": "authorized",
+      "fixtureSource": "production dist + tests/fixtures/final-ui-visual-fixture-backend.mjs (TEST ONLY)",
+      "scrollState": "top/default",
+      "focusState": "DEFAULT_THEN_KEYBOARD_TAB",
+      "expectedVisibleObject": "成果详情",
+      "expectedSelector": "#primary-workspace",
+      "expectedVisibleInViewport": true,
+      "routeSanity": {
+        "pathname": "/results/alg_result_rgb001",
+        "search": "",
+        "skeletonCount": 0,
+        "overflow": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responseFailures": [],
+      "focusedElement": {
+        "tag": "A",
+        "label": "Rice Agent 智能助手"
+      },
+      "accessibility": {
+        "missingLabels": 0,
+        "missingLabelCandidates": [],
+        "criticalSmallTargets": 0,
+        "criticalSmallTargetCandidates": [],
+        "composerOccluded": false
+      },
+      "screenshotFile": null,
+      "screenshotSha256": null,
+      "pixelProofSha256": null
+    },
+    {
+      "id": "task-detail",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/tasks/alg_task_rgb001",
+      "state": "authorized",
+      "fixtureSource": "production dist + tests/fixtures/final-ui-visual-fixture-backend.mjs (TEST ONLY)",
+      "scrollState": "top/default",
+      "focusState": "DEFAULT_THEN_KEYBOARD_TAB",
+      "expectedVisibleObject": "执行生命周期",
+      "expectedSelector": ".task-detail-overview",
+      "expectedVisibleInViewport": true,
+      "routeSanity": {
+        "pathname": "/tasks/alg_task_rgb001",
+        "search": "",
+        "skeletonCount": 0,
+        "overflow": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responseFailures": [],
+      "focusedElement": {
+        "tag": "A",
+        "label": "Rice Agent 智能助手"
+      },
+      "accessibility": {
+        "missingLabels": 0,
+        "missingLabelCandidates": [],
+        "criticalSmallTargets": 0,
+        "criticalSmallTargetCandidates": [],
+        "composerOccluded": false
+      },
+      "screenshotFile": null,
+      "screenshotSha256": null,
+      "pixelProofSha256": null
+    },
+    {
+      "id": "tools",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/expert",
+      "state": "authorized",
+      "fixtureSource": "production dist + tests/fixtures/final-ui-visual-fixture-backend.mjs (TEST ONLY)",
+      "scrollState": "top/default",
+      "focusState": "DEFAULT_THEN_KEYBOARD_TAB",
+      "expectedVisibleObject": "选择一个明确的专业工作流",
+      "expectedSelector": ".expert-index",
+      "expectedVisibleInViewport": true,
+      "routeSanity": {
+        "pathname": "/expert",
+        "search": "",
+        "skeletonCount": 0,
+        "overflow": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responseFailures": [],
+      "focusedElement": {
+        "tag": "A",
+        "label": "Rice Agent 智能助手"
+      },
+      "accessibility": {
+        "missingLabels": 0,
+        "missingLabelCandidates": [],
+        "criticalSmallTargets": 0,
+        "criticalSmallTargetCandidates": [],
+        "composerOccluded": false
+      },
+      "screenshotFile": null,
+      "screenshotSha256": null,
+      "pixelProofSha256": null
+    },
+    {
+      "id": "cultivation-tool",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/expert/cultivation",
+      "state": "authorized",
+      "fixtureSource": "production dist + tests/fixtures/final-ui-visual-fixture-backend.mjs (TEST ONLY)",
+      "scrollState": "top/default",
+      "focusState": "DEFAULT_THEN_KEYBOARD_TAB",
+      "expectedVisibleObject": "栽培方案",
+      "expectedSelector": ".professional-tool",
+      "expectedVisibleInViewport": true,
+      "routeSanity": {
+        "pathname": "/expert/cultivation",
+        "search": "",
+        "skeletonCount": 0,
+        "overflow": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responseFailures": [],
+      "focusedElement": {
+        "tag": "A",
+        "label": "Rice Agent 智能助手"
+      },
+      "accessibility": {
+        "missingLabels": 0,
+        "missingLabelCandidates": [],
+        "criticalSmallTargets": 0,
+        "criticalSmallTargetCandidates": [],
+        "composerOccluded": false
+      },
+      "screenshotFile": null,
+      "screenshotSha256": null,
+      "pixelProofSha256": null
+    },
+    {
+      "id": "phenology-tool",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/expert/phenology",
+      "state": "authorized",
+      "fixtureSource": "production dist + tests/fixtures/final-ui-visual-fixture-backend.mjs (TEST ONLY)",
+      "scrollState": "top/default",
+      "focusState": "DEFAULT_THEN_KEYBOARD_TAB",
+      "expectedVisibleObject": "生育期预测",
+      "expectedSelector": ".professional-tool",
+      "expectedVisibleInViewport": true,
+      "routeSanity": {
+        "pathname": "/expert/phenology",
+        "search": "",
+        "skeletonCount": 0,
+        "overflow": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responseFailures": [],
+      "focusedElement": {
+        "tag": "A",
+        "label": "Rice Agent 智能助手"
+      },
+      "accessibility": {
+        "missingLabels": 0,
+        "missingLabelCandidates": [],
+        "criticalSmallTargets": 0,
+        "criticalSmallTargetCandidates": [],
+        "composerOccluded": false
+      },
+      "screenshotFile": null,
+      "screenshotSha256": null,
+      "pixelProofSha256": null
+    },
+    {
+      "id": "rgb-tool",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/expert/rgb",
+      "state": "authorized",
+      "fixtureSource": "production dist + tests/fixtures/final-ui-visual-fixture-backend.mjs (TEST ONLY)",
+      "scrollState": "top/default",
+      "focusState": "DEFAULT_THEN_KEYBOARD_TAB",
+      "expectedVisibleObject": "无人机 RGB 追肥处方",
+      "expectedSelector": ".professional-tool",
+      "expectedVisibleInViewport": true,
+      "routeSanity": {
+        "pathname": "/expert/rgb",
+        "search": "",
+        "skeletonCount": 0,
+        "overflow": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responseFailures": [],
+      "focusedElement": {
+        "tag": "A",
+        "label": "Rice Agent 智能助手"
+      },
+      "accessibility": {
+        "missingLabels": 0,
+        "missingLabelCandidates": [],
+        "criticalSmallTargets": 0,
+        "criticalSmallTargetCandidates": [],
+        "composerOccluded": false
+      },
+      "screenshotFile": null,
+      "screenshotSha256": null,
+      "pixelProofSha256": null
+    },
+    {
+      "id": "m3m-blocked",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/expert/multispectral?farm=farm_visual_001&field=field_visual_001&season=season_visual_001&asset=asset_visual_m3m001",
+      "state": "authorized",
+      "fixtureSource": "production dist + tests/fixtures/final-ui-visual-fixture-backend.mjs (TEST ONLY)",
+      "scrollState": "top/default",
+      "focusState": "DEFAULT_THEN_KEYBOARD_TAB",
+      "expectedVisibleObject": "需要确认波段信息",
+      "expectedSelector": ".professional-tool",
+      "expectedVisibleInViewport": true,
+      "routeSanity": {
+        "pathname": "/expert/multispectral",
+        "search": "?farm=farm_visual_001&field=field_visual_001&season=season_visual_001&asset=asset_visual_m3m001",
+        "skeletonCount": 0,
+        "overflow": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responseFailures": [],
+      "focusedElement": {
+        "tag": "A",
+        "label": "智能助手"
+      },
+      "accessibility": {
+        "missingLabels": 0,
+        "missingLabelCandidates": [],
+        "criticalSmallTargets": 0,
+        "criticalSmallTargetCandidates": [],
+        "composerOccluded": false
+      },
+      "screenshotFile": "m3m-blocked-390.png",
+      "screenshotSha256": "1d37c7f39d4b481f482a5fbb26f520bc9c0fa394a95285c0fc823b3fe15e5cc0",
+      "pixelProofSha256": "9771dcd66b5ea31e5030bb931b16219085d746aad7ad8382ef4f764f1c844ef4"
+    },
+    {
+      "id": "satellite-tool",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/expert/satellite",
+      "state": "authorized",
+      "fixtureSource": "production dist + tests/fixtures/final-ui-visual-fixture-backend.mjs (TEST ONLY)",
+      "scrollState": "top/default",
+      "focusState": "DEFAULT_THEN_KEYBOARD_TAB",
+      "expectedVisibleObject": "卫星追肥处方",
+      "expectedSelector": ".professional-tool",
+      "expectedVisibleInViewport": true,
+      "routeSanity": {
+        "pathname": "/expert/satellite",
+        "search": "",
+        "skeletonCount": 0,
+        "overflow": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responseFailures": [],
+      "focusedElement": {
+        "tag": "A",
+        "label": "Rice Agent 智能助手"
+      },
+      "accessibility": {
+        "missingLabels": 0,
+        "missingLabelCandidates": [],
+        "criticalSmallTargets": 0,
+        "criticalSmallTargetCandidates": [],
+        "composerOccluded": false
+      },
+      "screenshotFile": null,
+      "screenshotSha256": null,
+      "pixelProofSha256": null
+    },
+    {
+      "id": "knowledge",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/knowledge",
+      "state": "authorized",
+      "fixtureSource": "production dist + tests/fixtures/final-ui-visual-fixture-backend.mjs (TEST ONLY)",
+      "scrollState": "top/default",
+      "focusState": "DEFAULT_THEN_KEYBOARD_TAB",
+      "expectedVisibleObject": "搜索组织知识",
+      "expectedSelector": ".knowledge-page",
+      "expectedVisibleInViewport": true,
+      "routeSanity": {
+        "pathname": "/knowledge",
+        "search": "",
+        "skeletonCount": 0,
+        "overflow": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responseFailures": [],
+      "focusedElement": {
+        "tag": "A",
+        "label": "Rice Agent 智能助手"
+      },
+      "accessibility": {
+        "missingLabels": 0,
+        "missingLabelCandidates": [],
+        "criticalSmallTargets": 0,
+        "criticalSmallTargetCandidates": [],
+        "composerOccluded": false
+      },
+      "screenshotFile": null,
+      "screenshotSha256": null,
+      "pixelProofSha256": null
+    },
+    {
+      "id": "source-detail",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/knowledge",
+      "state": "authorized",
+      "fixtureSource": "production dist + tests/fixtures/final-ui-visual-fixture-backend.mjs (TEST ONLY)",
+      "scrollState": "top/default",
+      "focusState": "DEFAULT_THEN_KEYBOARD_TAB",
+      "expectedVisibleObject": "来源详情",
+      "expectedSelector": ".knowledge-page",
+      "expectedVisibleInViewport": true,
+      "routeSanity": {
+        "pathname": "/knowledge",
+        "search": "?source=kb_doc_nitrogen001",
+        "skeletonCount": 0,
+        "overflow": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responseFailures": [],
+      "focusedElement": {
+        "tag": "BUTTON",
+        "label": "盐城地区优质稻米生产全程技术手册（田间管理与风险处置）生产手册 · 盐城市农业科学院 · 2026可阅读"
+      },
+      "accessibility": {
+        "missingLabels": 0,
+        "missingLabelCandidates": [],
+        "criticalSmallTargets": 0,
+        "criticalSmallTargetCandidates": [],
+        "composerOccluded": false
+      },
+      "screenshotFile": "source-detail-1440.png",
+      "screenshotSha256": "c07a15717847ec1a0a2d3f9adea5db0a358f3b5a562e83c4d94c3be316ed4fde",
+      "pixelProofSha256": "dc01777386ef60d7c0c47784b06843b199875fb86576085b856290936d83e1b0"
+    },
+    {
+      "id": "admin-authorized",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/admin",
+      "state": "authorized",
+      "fixtureSource": "production dist + tests/fixtures/final-ui-visual-fixture-backend.mjs (TEST ONLY)",
+      "scrollState": "top/default",
+      "focusState": "DEFAULT_THEN_KEYBOARD_TAB",
+      "expectedVisibleObject": "知识与来源",
+      "expectedSelector": ".admin-governance",
+      "expectedVisibleInViewport": true,
+      "routeSanity": {
+        "pathname": "/admin",
+        "search": "",
+        "skeletonCount": 0,
+        "overflow": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responseFailures": [],
+      "focusedElement": {
+        "tag": "A",
+        "label": "Rice Agent 智能助手"
+      },
+      "accessibility": {
+        "missingLabels": 0,
+        "missingLabelCandidates": [],
+        "criticalSmallTargets": 0,
+        "criticalSmallTargetCandidates": [],
+        "composerOccluded": false
+      },
+      "screenshotFile": "admin-authorized-1440.png",
+      "screenshotSha256": "6631023f513c1a46925ea04369f934f977f7992b585c41dee09b316df94792fa",
+      "pixelProofSha256": "825d20e79d013ea766c2c6bb030baccd8a14f0ec3c0d3a6e4e2290b84e325661"
+    },
+    {
+      "id": "admin-unauthorized",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/admin",
+      "state": "admin-unauthorized",
+      "fixtureSource": "production dist + tests/fixtures/final-ui-visual-fixture-backend.mjs (TEST ONLY)",
+      "scrollState": "top/default",
+      "focusState": "DEFAULT_THEN_KEYBOARD_TAB",
+      "expectedVisibleObject": "无权访问此页面",
+      "expectedSelector": ".app-empty-state",
+      "expectedVisibleInViewport": true,
+      "routeSanity": {
+        "pathname": "/admin",
+        "search": "",
+        "skeletonCount": 0,
+        "overflow": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responseFailures": [],
+      "focusedElement": {
+        "tag": "BUTTON",
+        "label": "返回智能助手"
+      },
+      "accessibility": {
+        "missingLabels": 0,
+        "missingLabelCandidates": [],
+        "criticalSmallTargets": 0,
+        "criticalSmallTargetCandidates": [],
+        "composerOccluded": false
+      },
+      "screenshotFile": "admin-unauthorized-390.png",
+      "screenshotSha256": "960b3e16185203407cd551b24d931858496486909db2b59c4817b0dd4ae646dc",
+      "pixelProofSha256": "eb82a5fb7a2fc2413cb09896e0e55c6e0b357ebb0495c55c14bd0133f54663ca"
+    },
+    {
+      "id": "cross-module-handoff",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/expert/rgb?origin=field&returnField=field_visual_001&returnTab=data&farm=farm_visual_001&field=field_visual_001&season=season_visual_001&asset=asset_visual_rgb001",
+      "state": "authorized",
+      "fixtureSource": "production dist + tests/fixtures/final-ui-visual-fixture-backend.mjs (TEST ONLY)",
+      "scrollState": "top/default",
+      "focusState": "DEFAULT_THEN_KEYBOARD_TAB",
+      "expectedVisibleObject": "返回田块数据",
+      "expectedSelector": ".professional-tool",
+      "expectedVisibleInViewport": true,
+      "routeSanity": {
+        "pathname": "/expert/rgb",
+        "search": "?origin=field&returnField=field_visual_001&returnTab=data&farm=farm_visual_001&field=field_visual_001&season=season_visual_001&asset=asset_visual_rgb001",
+        "skeletonCount": 0,
+        "overflow": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responseFailures": [],
+      "focusedElement": {
+        "tag": "A",
+        "label": "Rice Agent 智能助手"
+      },
+      "accessibility": {
+        "missingLabels": 0,
+        "missingLabelCandidates": [],
+        "criticalSmallTargets": 0,
+        "criticalSmallTargetCandidates": [],
+        "composerOccluded": false
+      },
+      "screenshotFile": null,
+      "screenshotSha256": null,
+      "pixelProofSha256": null
+    },
+    {
+      "id": "mobile-390",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/assistant",
+      "state": "authorized",
+      "fixtureSource": "production dist + tests/fixtures/final-ui-visual-fixture-backend.mjs (TEST ONLY)",
+      "scrollState": "top/default",
+      "focusState": "DEFAULT_THEN_KEYBOARD_TAB",
+      "expectedVisibleObject": "今天想完成什么生产任务？",
+      "expectedSelector": ".assistant-page",
+      "expectedVisibleInViewport": true,
+      "routeSanity": {
+        "pathname": "/assistant",
+        "search": "",
+        "skeletonCount": 0,
+        "overflow": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responseFailures": [],
+      "focusedElement": {
+        "tag": "A",
+        "label": "智能助手"
+      },
+      "accessibility": {
+        "missingLabels": 0,
+        "missingLabelCandidates": [],
+        "criticalSmallTargets": 0,
+        "criticalSmallTargetCandidates": [],
+        "composerOccluded": false
+      },
+      "screenshotFile": "mobile-390-390.png",
+      "screenshotSha256": "0b780f9f68ca16b4fb21fb57acf43c3d3d05ad8f7147e8cd397c5d7a860a3bbc",
+      "pixelProofSha256": "f8962644591f230984f8fd9f13383585bdb9177ec3941ee8370e411a946cc084"
+    },
+    {
+      "id": "tablet-1024",
+      "viewport": {
+        "width": 1024,
+        "height": 900
+      },
+      "route": "/results",
+      "state": "authorized",
+      "fixtureSource": "production dist + tests/fixtures/final-ui-visual-fixture-backend.mjs (TEST ONLY)",
+      "scrollState": "top/default",
+      "focusState": "DEFAULT_THEN_KEYBOARD_TAB",
+      "expectedVisibleObject": "可读成果",
+      "expectedSelector": "#primary-workspace",
+      "expectedVisibleInViewport": true,
+      "routeSanity": {
+        "pathname": "/results",
+        "search": "",
+        "skeletonCount": 0,
+        "overflow": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responseFailures": [],
+      "focusedElement": {
+        "tag": "A",
+        "label": "Rice Agent 智能助手"
+      },
+      "accessibility": {
+        "missingLabels": 0,
+        "missingLabelCandidates": [],
+        "criticalSmallTargets": 0,
+        "criticalSmallTargetCandidates": [],
+        "composerOccluded": false
+      },
+      "screenshotFile": null,
+      "screenshotSha256": null,
+      "pixelProofSha256": null
+    },
+    {
+      "id": "context-rail-1920",
+      "viewport": {
+        "width": 1920,
+        "height": 900
+      },
+      "route": "/results/alg_result_rgb001",
+      "state": "authorized",
+      "fixtureSource": "production dist + tests/fixtures/final-ui-visual-fixture-backend.mjs (TEST ONLY)",
+      "scrollState": "top/default",
+      "focusState": "DEFAULT_THEN_KEYBOARD_TAB",
+      "expectedVisibleObject": "当前上下文",
+      "expectedSelector": ".analysis-context-panel",
+      "expectedVisibleInViewport": true,
+      "routeSanity": {
+        "pathname": "/results/alg_result_rgb001",
+        "search": "",
+        "skeletonCount": 0,
+        "overflow": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responseFailures": [],
+      "focusedElement": {
+        "tag": "A",
+        "label": "Rice Agent 智能助手"
+      },
+      "accessibility": {
+        "missingLabels": 0,
+        "missingLabelCandidates": [],
+        "criticalSmallTargets": 0,
+        "criticalSmallTargetCandidates": [],
+        "composerOccluded": false
+      },
+      "screenshotFile": "context-rail-1920-1920.png",
+      "screenshotSha256": "3a344e0cd76cc938b37108b763d93bbc292265cfa067b27e7a7f43e7fb5ab7db",
+      "pixelProofSha256": "30e3b6f914b32525bb66649fb18318c3837411e2d4100941ea7736aa8e4da220"
+    }
+  ]
+}
