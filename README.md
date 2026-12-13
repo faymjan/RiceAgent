@@ -7,7 +7,7 @@ Core Team Member · Agent & System Integration / 核心成员 · 智能体与系
 
 [Related Smart Rice platform / 关联数字稻田平台](https://shhrice.cn/)
 
-[![Stars](https://img.shields.io/github/stars/faymjan/rice-agent-public?style=for-the-badge)](https://github.com/faymjan/rice-agent-public/stargazers) [![Forks](https://img.shields.io/github/forks/faymjan/rice-agent-public?style=for-the-badge)](https://github.com/faymjan/rice-agent-public/network/members) [![Issues](https://img.shields.io/github/issues/faymjan/rice-agent-public?style=for-the-badge)](https://github.com/faymjan/rice-agent-public/issues) [![PRs](https://img.shields.io/github/issues-pr/faymjan/rice-agent-public?style=for-the-badge)](https://github.com/faymjan/rice-agent-public/pulls) ![License: see repo](https://img.shields.io/badge/license-see%20repo-lightgrey?style=for-the-badge)
+[![Stars](https://img.shields.io/github/stars/faymjan/RiceAgent?style=for-the-badge)](https://github.com/faymjan/RiceAgent/stargazers) [![Forks](https://img.shields.io/github/forks/faymjan/RiceAgent?style=for-the-badge)](https://github.com/faymjan/RiceAgent/network/members) [![Issues](https://img.shields.io/github/issues/faymjan/RiceAgent?style=for-the-badge)](https://github.com/faymjan/RiceAgent/issues) [![PRs](https://img.shields.io/github/issues-pr/faymjan/RiceAgent?style=for-the-badge)](https://github.com/faymjan/RiceAgent/pulls) ![License: see repo](https://img.shields.io/badge/license-see%20repo-lightgrey?style=for-the-badge)
 
 > **For developers | 面向开发者**：一个具体的「Agent 工程化」参考——JSON Schema 工具契约、意图路由、RAG 证据校验、任务生命周期与结果追溯，超越玩具级 Demo。
 > A concrete agent-engineering reference: JSON Schema tool contracts, intent routing, RAG with evidence checks, task lifecycle and result provenance — beyond toy demos.
