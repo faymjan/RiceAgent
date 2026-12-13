@@ -7,6 +7,11 @@ Core Team Member · Agent & System Integration / 核心成员 · 智能体与系
 
 [Related Smart Rice platform / 关联数字稻田平台](https://shhrice.cn/)
 
+[![Stars](https://img.shields.io/github/stars/faymjan/rice-agent-public?style=for-the-badge)](https://github.com/faymjan/rice-agent-public/stargazers) [![Forks](https://img.shields.io/github/forks/faymjan/rice-agent-public?style=for-the-badge)](https://github.com/faymjan/rice-agent-public/network/members) [![Issues](https://img.shields.io/github/issues/faymjan/rice-agent-public?style=for-the-badge)](https://github.com/faymjan/rice-agent-public/issues) [![PRs](https://img.shields.io/github/issues-pr/faymjan/rice-agent-public?style=for-the-badge)](https://github.com/faymjan/rice-agent-public/pulls) ![License: see repo](https://img.shields.io/badge/license-see%20repo-lightgrey?style=for-the-badge)
+
+> **For developers | 面向开发者**：一个具体的「Agent 工程化」参考——JSON Schema 工具契约、意图路由、RAG 证据校验、任务生命周期与结果追溯，超越玩具级 Demo。
+> A concrete agent-engineering reference: JSON Schema tool contracts, intent routing, RAG with evidence checks, task lifecycle and result provenance — beyond toy demos.
+
 ## Project overview | 项目概览
 
 Rice Agent explores how domain-specific knowledge retrieval, large language models, agent workflows, and professional algorithm services can be combined for smart rice production. The focus is not just conversational answers, but structured task execution and evidence-aware result delivery.
@@ -68,3 +73,39 @@ Rice Agent focuses on knowledge and agent orchestration; Smart Rice focuses on b
 - **IP notice / 权属说明**: 源码公开由仓库所有者本人授权用于求职作品集展示；如涉及学校、导师或项目合作方的权属/专利约定，由作者自行确认并承担相应责任。
 
 This snapshot is a portfolio showcase, not a production deployment source. / 本快照用于求职展示，不作为生产部署来源。
+
+## Why this project matters / 值得关注的原因
+
+- **Tool contracts / 工具契约**：以 JSON Schema 定义工具输入输出，把「模型说了什么」转成「系统可执行、可校验的任务」。
+- **Controlled execution / 受控执行**：覆盖任务提交、状态流转、取消与异常处理、结果来源校验，展示 Agent 落地时的工程边界。
+- **Ecosystem design / 生态分工**：与 Smart Rice（业务/GIS）、Rice Algorithms（算法服务）协同，体现知识与编排层的职责划分。
+
+## Screenshots & live demo / 界面与在线演示
+
+> This is a **de-identified source snapshot**. It intentionally contains no screenshots with real business/user data, and none are fabricated here. The architecture is illustrated by the Mermaid diagram above; use the live entry to see the real product UI.
+> 本仓库是**脱敏源码快照**，按合规要求不含含真实业务/用户数据的截图，也不在此伪造演示画面。架构见上方 Mermaid 图，真实界面请通过在线入口查看。
+
+- **Related live platform / 关联在线平台**: https://shhrice.cn/
+- **Run locally / 本地运行**: see *Quick start* above; use only the included synthetic samples / 仅使用内置合成样例。
+
+## Contributing / 贡献指南
+
+Contributions and discussions are welcome:
+
+- **Issues**: report a reproducible bug, ask a question, or propose an improvement. Please do **not** paste real credentials, personal data, or restricted research assets. / 提交可复现的问题、提问或改进建议；请勿粘贴真实凭据、个人信息或受限科研资产。
+- **Forks**: fork freely for learning, adaptation, or experiments. This is the most welcome form of reuse. / 欢迎自由 Fork 用于学习、改造与实验。
+- **Pull requests**: small, focused fixes to this snapshot are welcome. Keep changes consistent with the de-identified scope. / 欢迎针对本快照的小型、聚焦修复，保持脱敏范围一致。
+- Related original research repositories remain **private** with full history; they are not part of this snapshot. / 原始科研仓保持完整历史与私有状态，不在本快照范围内。
+
+## Support this project / 支持项目
+
+If this project helps you, please **⭐ Star** the repo and consider forking it for your own experiments. Stars and issues are the main signal that keeps this project maintained — no fake engagement is used or requested. / 如果本项目对你有帮助，欢迎 **⭐ Star** 并 Fork 用于自己的实践；Star 与 Issue 是维持项目维护的主要信号，本项目不使用也不要求任何虚假互动。
+
+## License / 许可
+
+No open-source license is granted for this snapshot. Source is published as a portfolio showcase; research/third-party rights must be confirmed by the author. See *About this snapshot*.
+中文：本快照未授予开源许可证，仅用于作品集展示；再使用需作者许可，第三方/科研成果权属由作者自行确认。
+
+---
+
+*Bilingual README · Maintained by [@faymjan](https://github.com/faymjan) · Star ⭐ if useful*
